@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>しずかな夜 | 就寝前マインドフルネス瞑想</title>
+
+  <!-- Fonts: Inter & Noto Sans JP for calm, gentle legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Bedtime low-blue-light color palette (#07090f - #0d121f & warm amber #e8b878)
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+          },
+          colors: {
+            night: {
+              950: '#07090f',
+              900: '#0a0e18',
+              850: '#0d121f',
+              800: '#131a2b',
+              700: '#1e273d',
+            },
+            amberwarm: {
+              300: '#e8b878',
+              400: '#d4a15e',
+              500: '#b38144',
+              900: '#2a2013',
+            },
+            sage: {
+              300: '#a3c2b3',
+              400: '#789e8c',
+            },
+            indigoquiet: {
+              300: '#9da9c8',
+              400: '#7382aa',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal base rules for custom range slider & mobile touch ergonomics -->
+  <style>
+    html, body {
+      background-color: #07090f;
+      color: #d8d1c8;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    input[type="range"].night-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #192136;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].night-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #e8b878;
+      border: 2px solid #0d121f;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(232, 184, 120, 0.28);
+    }
+    input[type="range"].night-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #e8b878;
+      border: 2px solid #0d121f;
+      cursor: pointer;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Subtle dark scrollbar for clip list */
+    .quiet-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .quiet-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .quiet-scroll::-webkit-scrollbar-thumb {
+      background: #232d45;
+      border-radius: 9999px;
+    }
+  </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#080a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="しずかな夜">
+</head>
+
+<body class="font-sans antialiased bg-night-950 text-[#d8d1c8] min-h-[100dvh] w-full overflow-x-hidden flex items-center justify-center md:py-5 md:px-4 selection:bg-amberwarm-300/25">
+
+  <!-- Main Mobile Shell -->
+  <div id="app-shell" class="relative w-full max-w-md min-h-[100dvh] md:min-h-[850px] md:max-h-[930px] bg-night-900 md:rounded-[2.25rem] md:border md:border-night-700/70 md:shadow-[0_24px_80px_rgba(0,0,0,0.88)] flex flex-col justify-between overflow-hidden">
+
+    <!-- Subtle warm ambient top glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-80 h-64 rounded-full bg-amberwarm-300/[0.045] blur-3xl"></div>
+
+    <!-- ========================================================= -->
+    <!-- TOP HEADER: Title & Quiet Cumulative Record               -->
+    <!-- ========================================================= -->
+    <header id="app-header" class="relative z-10 px-5 pt-5 pb-2.5 flex items-center justify-between transition-opacity duration-700 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-night-850 border border-night-700/80 flex items-center justify-center text-amberwarm-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="text-[15px] font-medium tracking-wider text-[#e8dfd4]">しずかな夜</h1>
+          <p class="text-[11px] text-[#7c8396] tracking-wide">おやすみ前の瞑想・完全オフライン対応</p>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <p class="text-[10px] text-[#6d7487] tracking-wider">静かな積み重ね</p>
+        <p id="stats-display" class="text-[12px] text-[#aca59c] font-light tabular-nums">
+          累計 0回 ・ 0分
+        </p>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: SETUP / HOME SCREEN                               -->
+    <!-- ========================================================= -->
+    <main id="view-setup" class="relative z-10 flex-1 px-5 pb-7 pt-2 flex flex-col justify-between gap-4 overflow-y-auto quiet-scroll">
+      <div class="space-y-4">
+
+        <!-- 1. Duration Selection (5 / 7 / 10 min) -->
+        <section aria-label="時間選択">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-normal tracking-widest text-[#94908a]">時間</h2>
+            <span class="text-[11px] text-[#6f768a]">5〜10分で穏やかに</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5" role="radiogroup" aria-label="瞑想の時間">
+            <button type="button" data-duration="5" class="duration-btn py-3.5 px-2 rounded-2xl border border-night-700/75 bg-night-850/90 text-center transition-all duration-200 active:scale-[0.98]">
+              <span class="block text-lg font-light text-[#e3dbd1]">5<span class="text-xs ml-0.5 text-[#8f8c88]">分</span></span>
+            </button>
+            <button type="button" data-duration="7" class="duration-btn py-3.5 px-2 rounded-2xl border border-amberwarm-300/60 bg-amberwarm-900/40 text-center transition-all duration-200 active:scale-[0.98]">
+              <span class="block text-lg font-light text-amberwarm-300">7<span class="text-xs ml-0.5 text-amberwarm-300/80">分</span></span>
+            </button>
+            <button type="button" data-duration="10" class="duration-btn py-3.5 px-2 rounded-2xl border border-night-700/75 bg-night-850/90 text-center transition-all duration-200 active:scale-[0.98]">
+              <span class="block text-lg font-light text-[#e3dbd1]">10<span class="text-xs ml-0.5 text-[#8f8c88]">分</span></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Meditation Mode Selection -->
+        <section aria-label="瞑想モード選択">
+          <h2 class="text-xs font-normal tracking-widest text-[#94908a] mb-2">瞑想モード</h2>
+          <div class="space-y-2" role="radiogroup" aria-label="瞑想モード">
+            <button type="button" data-mode="breathing" class="mode-btn w-full text-left p-3.5 rounded-2xl border border-amberwarm-300/60 bg-amberwarm-900/35 transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-amberwarm-300">4-4-6呼吸法</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-night-950/80 text-amberwarm-300/90 border border-amberwarm-300/20">ゆったり呼吸</span>
+                </div>
+                <p class="text-[11.5px] text-[#9e9992] mt-1 leading-relaxed">4秒吸う・4秒止める・6秒吐く光の輪と最初の3サイクル音声誘導</p>
+              </div>
+              <span class="mode-dot w-2.5 h-2.5 rounded-full bg-amberwarm-300 shrink-0 shadow-[0_0_8px_rgba(232,184,120,0.65)]"></span>
+            </button>
+
+            <button type="button" data-mode="bodyscan" class="mode-btn w-full text-left p-3.5 rounded-2xl border border-night-700/75 bg-night-850/85 transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-[#dfd7ce]">ボディスキャン</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-night-950/80 text-sage-300 border border-sage-400/25">4部位・全身脱力</span>
+                </div>
+                <p class="text-[11.5px] text-[#848a9c] mt-1 leading-relaxed">足先から頭まで4パートを時間に合わせて自動按分で案内</p>
+              </div>
+              <span class="mode-dot w-2.5 h-2.5 rounded-full bg-night-700 shrink-0"></span>
+            </button>
+
+            <button type="button" data-mode="free" class="mode-btn w-full text-left p-3.5 rounded-2xl border border-night-700/75 bg-night-850/85 transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-[#dfd7ce]">フリー瞑想</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-night-950/80 text-indigoquiet-300 border border-indigoquiet-400/25">静かな余白</span>
+                </div>
+                <p class="text-[11.5px] text-[#848a9c] mt-1 leading-relaxed">導入と中盤の短いリマインダーのみ。静かに呼吸へ委ねる</p>
+              </div>
+              <span class="mode-dot w-2.5 h-2.5 rounded-full bg-night-700 shrink-0"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Pre-Generated Offline Japanese Voice Guide Card -->
+        <section aria-label="日本語音声ガイド" class="p-3.5 rounded-2xl bg-night-850/90 border border-night-700/70 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center flex-wrap gap-2">
+                <h2 class="text-[13px] font-medium text-[#e6ddd2]">日本語音声ガイド</h2>
+                <span id="audio-status-badge" class="text-[10.5px] px-2 py-0.5 rounded-full bg-night-800 text-[#9ba2b5] border border-night-700">
+                  読み込み確認中...
+                </span>
+              </div>
+              <p class="text-[11px] text-[#7f8699] mt-0.5">事前生成したWAV / MP3をオフライン再生</p>
+            </div>
+            <button type="button" id="toggle-voice-guide" role="switch" aria-checked="true" aria-label="音声ガイドのON/OFF" class="relative w-12 h-7 rounded-full bg-amberwarm-400/85 transition-colors duration-200 shrink-0 focus:outline-none">
+              <span class="toggle-knob block w-5 h-5 rounded-full bg-[#f5ede3] shadow transform translate-x-6 transition-transform duration-200"></span>
+            </button>
+          </div>
+
+          <div id="voice-settings-body" class="space-y-3 pt-2 border-t border-night-700/60">
+            <!-- Guide Volume Slider -->
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] text-[#888ea1] shrink-0 w-14">ガイド音量</span>
+              <input id="voice-volume-slider" type="range" min="10" max="100" value="80" aria-label="ガイド音量" class="night-slider w-full" />
+              <span id="voice-volume-value" class="text-xs text-[#96918b] w-9 text-right tabular-nums">80%</span>
+            </div>
+
+            <!-- Action Buttons: Test Playback (01_intro) & Audio Manager Modal -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" id="btn-test-intro" class="py-2.5 px-3 rounded-xl bg-night-900/95 border border-night-700/80 text-xs text-[#dfd7cd] hover:border-amberwarm-300/45 active:scale-[0.985] transition-all flex items-center justify-center gap-1.5">
+                <svg id="test-intro-icon-play" class="w-3.5 h-3.5 text-amberwarm-300 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <svg id="test-intro-icon-stop" class="hidden w-3.5 h-3.5 text-amberwarm-300 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                </svg>
+                <span id="test-intro-label">音声をテスト再生（01_intro）</span>
+              </button>
+
+              <button type="button" id="btn-open-audio-manager" class="py-2.5 px-3 rounded-xl bg-amberwarm-900/35 border border-amberwarm-300/40 text-xs text-amberwarm-300 hover:bg-amberwarm-900/50 active:scale-[0.985] transition-all flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>音声ファイル管理（12個）</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Ambient Sound & Volume -->
+        <section aria-label="環境音" class="p-3.5 rounded-2xl bg-night-850/85 border border-night-700/65 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-normal tracking-widest text-[#94908a]">環境音</h2>
+            <span class="text-[11px] text-[#70778a]">ガイド時は自動で控えめに</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="環境音の種類">
+            <button type="button" data-sound="528hz" class="sound-btn py-2.5 px-2 rounded-xl border border-amberwarm-300/60 bg-amberwarm-900/40 text-xs text-amberwarm-300 transition-all active:scale-[0.98]">
+              528Hz 倍音
+            </button>
+            <button type="button" data-sound="rain" class="sound-btn py-2.5 px-2 rounded-xl border border-night-700/75 bg-night-900/75 text-xs text-[#b8b3ac] transition-all active:scale-[0.98]">
+              夜の雨音
+            </button>
+            <button type="button" data-sound="silent" class="sound-btn py-2.5 px-2 rounded-xl border border-night-700/75 bg-night-900/75 text-xs text-[#b8b3ac] transition-all active:scale-[0.98]">
+              無音
+            </button>
+          </div>
+
+          <div id="ambient-volume-wrap" class="flex items-center gap-3 pt-0.5 transition-opacity duration-200">
+            <span class="text-[11px] text-[#888ea1] shrink-0 w-14">環境音量</span>
+            <input id="volume-slider" type="range" min="0" max="100" value="45" aria-label="環境音の音量" class="night-slider w-full" />
+            <span id="volume-value" class="text-xs text-[#96918b] w-9 text-right tabular-nums">45%</span>
+          </div>
+        </section>
+
+        <!-- 5. Sleep Fadeout Setting -->
+        <section aria-label="おやすみ設定" class="p-3.5 rounded-2xl bg-night-850/85 border border-night-700/65 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[13px] text-[#e3dbd1]">そのまま眠る</p>
+            <p class="text-[11px] text-[#7f8699] mt-0.5">終了45秒前におやすみ案内、30秒前から音・声・光を静かにフェードアウト</p>
+          </div>
+          <button type="button" id="toggle-sleep-mode" role="switch" aria-checked="true" aria-label="そのまま眠るモード" class="relative w-12 h-7 rounded-full bg-amberwarm-400/85 transition-colors duration-200 shrink-0 focus:outline-none">
+            <span class="toggle-knob block w-5 h-5 rounded-full bg-[#f5ede3] shadow transform translate-x-6 transition-transform duration-200"></span>
+          </button>
+        </section>
+
+      </div>
+
+      <!-- Primary Start CTA -->
+      <div class="pt-1 pb-1">
+        <button type="button" id="btn-start" class="w-full py-4 rounded-2xl bg-gradient-to-b from-amberwarm-300/95 to-amberwarm-400/90 text-night-950 font-medium text-[15px] tracking-widest shadow-[0_8px_30px_rgba(232,184,120,0.2)] active:scale-[0.985] transition-all duration-200 flex items-center justify-center gap-2">
+          <span>静かにはじめる</span>
+        </button>
+        <p class="text-center text-[11px] text-[#6b7285] mt-2">枕元に置き、目を閉じてお休みください</p>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE MEDITATION SESSION                         -->
+    <!-- ========================================================= -->
+    <main id="view-session" class="hidden relative z-10 flex-1 px-5 pb-6 pt-1 flex flex-col items-center justify-between transition-opacity duration-1000">
+
+      <!-- Mode & Status Subheader -->
+      <div class="w-full flex items-center justify-between gap-2 text-xs text-[#8b91a3]">
+        <span id="session-mode-badge" class="px-3 py-1 rounded-full bg-night-850/90 border border-night-700/70 text-[#c4bbb0] text-[11px]">4-4-6呼吸法</span>
+        <div class="flex items-center gap-2">
+          <span id="session-audio-source-tag" class="text-[10.5px] text-[#838a9e]"></span>
+          <span id="session-sleep-badge" class="text-[11px] text-amberwarm-300/85">そのまま眠る ON</span>
+        </div>
+      </div>
+
+      <!-- Central Breathing Orb & Live Subtitle Guidance -->
+      <div class="relative flex flex-col items-center justify-center my-auto w-full py-2">
+        <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+          <div id="orb-halo" class="absolute w-48 h-48 rounded-full bg-amberwarm-300/15 blur-2xl will-change-transform" style="transform: scale(0.75); opacity: 0.35;"></div>
+
+          <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="130" r="114" fill="none" stroke="#182034" stroke-width="2" />
+            <circle id="progress-ring" cx="130" cy="130" r="114" fill="none" stroke="#e8b878" stroke-opacity="0.58" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="716.28" stroke-dashoffset="0" />
+          </svg>
+
+          <div id="orb-core" class="relative w-36 h-36 rounded-full border border-amberwarm-300/25 bg-gradient-to-br from-amberwarm-300/30 via-amberwarm-500/15 to-night-900/60 shadow-[0_0_50px_rgba(232,184,120,0.18)] flex items-center justify-center will-change-transform" style="transform: scale(0.72);">
+            <div class="w-20 h-20 rounded-full bg-amberwarm-300/10 blur-md"></div>
+          </div>
+
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span id="timer-display" class="text-3xl font-light tracking-wider text-[#ece3d8] tabular-nums drop-shadow-sm">07:00</span>
+            <span id="phase-countdown" class="text-xs text-amberwarm-300/85 mt-1 h-4 tracking-widest font-light"></span>
+          </div>
+        </div>
+
+        <!-- Low-luminance Fade Subtitle Display -->
+        <div class="mt-4 min-h-[86px] w-full max-w-xs text-center flex flex-col items-center justify-center px-2">
+          <p id="guide-primary" class="text-[14px] font-light tracking-wide text-[#e0d7cc]/90 transition-opacity duration-700 leading-relaxed">
+            静かな時間がはじまります。
+          </p>
+          <p id="guide-secondary" class="text-[11.5px] text-[#898d9c] mt-1.5 transition-opacity duration-700 leading-relaxed">
+            楽な姿勢で横になり、まぶたをそっと閉じましょう
+          </p>
+        </div>
+
+        <!-- Body Scan 4-Part Progress Dots -->
+        <div id="bodyscan-dots" class="hidden flex items-center gap-2.5 mt-1" aria-hidden="true"></div>
+      </div>
+
+      <!-- Session Controls Footer (One-hand friendly) -->
+      <div class="w-full space-y-3">
+        <!-- Independent Live Mixer: Guide Voice & Ambient Sound -->
+        <div class="p-3 rounded-2xl bg-night-850/85 border border-night-700/60 space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-session-voice" class="w-[72px] py-1.5 rounded-lg border border-amberwarm-300/50 bg-amberwarm-900/35 text-[10.5px] text-amberwarm-300 shrink-0 transition-colors" aria-label="ガイド音声のON/OFF">
+              ガイド ON
+            </button>
+            <input id="session-voice-slider" type="range" min="10" max="100" value="80" aria-label="瞑想中のガイド音量" class="night-slider w-full" />
+            <span id="session-voice-val" class="text-[11px] text-[#8b91a3] w-9 text-right tabular-nums">80%</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="w-[72px] text-center text-[10.5px] text-[#8d93a6] shrink-0">環境音量</span>
+            <input id="session-volume-slider" type="range" min="0" max="100" value="45" aria-label="瞑想中の環境音量" class="night-slider w-full" />
+            <span id="session-ambient-val" class="text-[11px] text-[#8b91a3] w-9 text-right tabular-nums">45%</span>
+          </div>
+        </div>
+
+        <!-- Ultra-Dim Bedside Mode Button -->
+        <button type="button" id="btn-dim-screen" class="w-full py-3.5 rounded-2xl bg-night-850/95 border border-night-700/75 text-[#d1c8be] text-[13px] tracking-wide flex items-center justify-center gap-2 active:scale-[0.985] transition-all">
+          <svg class="w-4 h-4 text-amberwarm-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span>おやすみ暗転（画面を極暗にする）</span>
+        </button>
+
+        <!-- Pause / Stop Row -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="btn-pause" class="py-3.5 rounded-2xl bg-night-800/95 border border-night-700/75 text-[#e3dbd1] text-sm tracking-wide active:scale-[0.98] transition-all">
+            一時停止
+          </button>
+          <button type="button" id="btn-stop" class="py-3.5 rounded-2xl bg-night-900/95 border border-night-700/60 text-[#a19d98] text-sm tracking-wide active:scale-[0.98] transition-all">
+            終了する
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SERENE COMPLETION SCREEN                          -->
+    <!-- ========================================================= -->
+    <main id="view-complete" class="hidden relative z-10 flex-1 px-6 pb-10 pt-6 flex flex-col items-center justify-between text-center">
+      <div class="my-auto space-y-6 max-w-xs">
+        <div class="w-20 h-20 mx-auto rounded-full bg-amberwarm-900/40 border border-amberwarm-300/35 flex items-center justify-center text-amberwarm-300 shadow-[0_0_40px_rgba(232,184,120,0.14)]">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+
+        <div class="space-y-2.5">
+          <h2 id="complete-title" class="text-xl font-light tracking-widest text-[#ebe2d8]">おやすみなさい</h2>
+          <p id="complete-message" class="text-sm text-[#98948e] leading-relaxed font-light">
+            穏やかな時間が終わりました。<br />このまま深い眠りへと委ねてください。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-night-850/90 border border-night-700/70">
+          <p class="text-[11px] text-[#7f8699] tracking-wider">今回の瞑想</p>
+          <p id="complete-summary" class="text-sm text-amberwarm-300 mt-1 font-light">4-4-6呼吸法 ・ 7分間</p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-back-home" class="w-full py-4 rounded-2xl bg-night-850 border border-night-700/75 text-[#e3dbd1] text-sm tracking-widest active:scale-[0.985] transition-all">
+        最初の画面へ戻る
+      </button>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- AUDIO FILE MANAGEMENT MODAL (IndexedDB & ./audio/ Scanner)-->
+    <!-- ========================================================= -->
+    <div id="audio-manager-modal" role="dialog" aria-modal="true" aria-labelledby="audio-manager-title" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-md max-h-[90dvh] bg-night-900 border-t sm:border border-night-700/80 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-[0_-12px_60px_rgba(0,0,0,0.85)]">
+
+        <!-- Modal Header -->
+        <div class="px-5 py-4 border-b border-night-700/70 flex items-center justify-between gap-2 shrink-0">
+          <div>
+            <h2 id="audio-manager-title" class="text-[15px] font-medium text-[#ebe2d8]">音声ファイル管理</h2>
+            <p id="modal-status-summary" class="text-[11px] text-amberwarm-300/90 mt-0.5">読み込み確認中...</p>
+          </div>
+          <button type="button" id="btn-close-audio-manager" aria-label="閉じる" class="w-9 h-9 rounded-full bg-night-850 border border-night-700/75 text-[#b5b0aa] flex items-center justify-center active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Import & Fallback Controls -->
+        <div class="px-5 py-3.5 bg-night-850/60 border-b border-night-700/60 space-y-3 shrink-0">
+          <!-- Hidden Multi-File Input -->
+          <input id="audio-file-input" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.ogg" class="hidden" />
+
+          <div class="flex gap-2">
+            <button type="button" id="btn-import-files" class="flex-1 py-3 px-3 rounded-xl bg-amberwarm-300/90 text-night-950 font-medium text-xs tracking-wide active:scale-[0.985] transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>WAV / MP3をまとめて読み込む</span>
+            </button>
+            <button type="button" id="btn-rescan-server" title="./audio/ フォルダを再確認" class="py-3 px-3 rounded-xl bg-night-800 border border-night-700/80 text-xs text-[#c7c0b7] active:scale-[0.98] transition-all">
+              再検出
+            </button>
+          </div>
+
+          <p class="text-[11px] text-[#848a9c] leading-relaxed">
+            ファイル名の先頭（例：<code class="text-amberwarm-300/90">01_intro.mp3</code> / <code class="text-amberwarm-300/90">01_intro.wav</code>）で自動判定し、端末のIndexedDBに保存します。同階層の <code class="text-[#b8becf]">./audio/</code> 配置も自動検出します。
+          </p>
+
+          <!-- Optional Web Speech Fallback Toggle (Default OFF) -->
+          <div class="p-2.5 rounded-xl bg-night-900/90 border border-night-700/60 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-[#dfd7cd]">未読込時はブラウザ内蔵音声で代用</p>
+              <p class="text-[10.5px] text-[#787f93] mt-0.5">OFF時は未登録クリップを画面字幕のみで表示</p>
+            </div>
+            <button type="button" id="toggle-speech-fallback" role="switch" aria-checked="false" aria-label="未読込時はブラウザ内蔵音声で代用" class="relative w-11 h-6 rounded-full bg-night-700 transition-colors duration-200 shrink-0 focus:outline-none">
+              <span class="toggle-knob block w-4 h-4 rounded-full bg-[#a8aebf] shadow transform translate-x-1 transition-transform duration-200"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 Clip Status List -->
+        <div id="clip-list-container" class="flex-1 overflow-y-auto quiet-scroll px-5 py-3 space-y-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Modal Footer: Inline Clear Confirmation (Zero confirm()/alert()) -->
+        <div class="px-5 py-3.5 border-t border-night-700/70 bg-night-950/60 shrink-0">
+          <div id="clear-default-row" class="flex items-center justify-between gap-2">
+            <span id="idb-count-label" class="text-[11px] text-[#7f8699]">保存済み：0件</span>
+            <button type="button" id="btn-request-clear-all" class="py-2 px-3 rounded-xl bg-night-850 border border-red-900/50 text-xs text-red-300/85 hover:bg-red-950/40 active:scale-[0.98] transition-all">
+              保存データを全削除
+            </button>
+          </div>
+
+          <div id="clear-confirm-row" class="hidden flex items-center justify-between gap-2">
+            <span class="text-xs text-red-300">保存済み音声をすべて削除しますか？</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btn-cancel-clear-all" class="py-1.5 px-3 rounded-lg bg-night-800 border border-night-700 text-xs text-[#ccc5bc]">
+                キャンセル
+              </button>
+              <button type="button" id="btn-confirm-clear-all" class="py-1.5 px-3 rounded-lg bg-red-900/75 border border-red-700/60 text-xs text-red-100">
+                削除する
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ULTRA-DIM BEDSIDE OVERLAY (おやすみ暗転モード: 字幕非表示)  -->
+    <!-- ========================================================= -->
+    <div id="dim-overlay" role="button" tabindex="0" aria-label="暗転モードを解除して画面を戻す" class="hidden fixed inset-0 z-50 bg-[#010102] flex flex-col items-center justify-center cursor-pointer select-none transition-opacity duration-700">
+      <!-- Barely-perceptible warm breathing glow; zero subtitle text to prevent glare -->
+      <div id="dim-orb" class="w-32 h-32 rounded-full bg-amberwarm-300/[0.06] blur-2xl will-change-transform" style="transform: scale(0.75); opacity: 0.09;"></div>
+      <p id="dim-hint" class="absolute bottom-14 text-[11px] tracking-widest text-[#45423d] transition-opacity duration-1000">
+        画面タップで元に戻す
+      </p>
+    </div>
+
+    <!-- Non-intrusive inline toast notification -->
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-night-800/95 border border-night-700 text-xs text-[#e0d8ce] shadow-xl opacity-0 transition-opacity duration-300 max-w-[90vw] text-center">
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- - 12 Exact Pre-Generated Japanese Clip Definitions        -->
+  <!-- - IndexedDB Persistent Store + ./audio/ Auto-Detector     -->
+  <!-- - Single AudioContext Web Audio Engine + Auto-Ducking     -->
+  <!-- - Optional Web Speech Fallback (Default OFF)              -->
+  <!-- - 3-Mode Bedtime Timeline + 30s Sleep Fadeout + WakeLock  -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+       * 1. EXACT 12 AUDIO CLIP DEFINITIONS (Matches Python Script)
+       * --------------------------------------------------------- */
+      const AUDIO_CLIPS = [
+        {
+          id: '01_intro',
+          label: '導入',
+          text: '今日もお疲れさまでした。楽な姿勢で横になり、そっと目を閉じましょう。今の呼吸に、静かに意識を向けます。'
+        },
+        {
+          id: '02_breath_inhale',
+          label: '呼吸：吸う',
+          text: '鼻から、ゆっくり息を吸います。'
+        },
+        {
+          id: '03_breath_hold',
+          label: '呼吸：止める',
+          text: 'そのまま、静かに息を止めます。'
+        },
+        {
+          id: '04_breath_exhale',
+          label: '呼吸：吐く',
+          text: '口から、細く長く吐き出しましょう。'
+        },
+        {
+          id: '05_breath_free',
+          label: '呼吸：自由ペースへ',
+          text: 'あとはあなたのペースで、心地よく呼吸を続けてください。'
+        },
+        {
+          id: '06_body_lower',
+          label: 'ボディスキャン① 下半身',
+          partName: '足先・脚',
+          text: '足先からふくらはぎ、太ももへと意識を向け、吐く息とともに重みをベッドへ預けましょう。'
+        },
+        {
+          id: '07_body_torso',
+          label: 'ボディスキャン② 体幹',
+          partName: '腰・お腹・胸',
+          text: '腰からお腹、胸の力をほどき、呼吸に合わせて穏やかに上下するのを感じます。'
+        },
+        {
+          id: '08_body_upper',
+          label: 'ボディスキャン③ 上半身',
+          partName: '肩・腕・指先',
+          text: '肩や腕の緊張を抜き、指先までじんわりと温かくなるのを味わいます。'
+        },
+        {
+          id: '09_body_head',
+          label: 'ボディスキャン④ 首・顔・頭',
+          partName: '首・顔・頭',
+          text: '首筋、あご、まぶたの力をゆるめ、頭の中まで深い静けさに包まれましょう。'
+        },
+        {
+          id: '10_free_mid',
+          label: 'フリー瞑想：中盤',
+          text: '思考が浮かんでも大丈夫です。気づいたら、またそっと呼吸へ意識を戻しましょう。'
+        },
+        {
+          id: '11_end_sleep',
+          label: '終了（そのまま眠る）',
+          text: '体も心も十分にゆるみました。このまま深く穏やかな眠りへ。おやすみなさい。'
+        },
+        {
+          id: '12_end_awake',
+          label: '終了（目覚める）',
+          text: 'ゆっくりと深呼吸をひとつ。準備ができたら、静かに目を開けましょう。'
+        }
+      ];
+
+      const CLIP_BY_ID = Object.fromEntries(AUDIO_CLIPS.map((c) => [c.id, c]));
+
+      const STORAGE_STATS_KEY = 'shizukana_yoru_meditation_stats_v1';
+      const STORAGE_PREFS_KEY = 'shizukana_yoru_offline_prefs_v1';
+      const IDB_NAME = 'shizukana_yoru_audio_db';
+      const IDB_VERSION = 1;
+      const IDB_STORE = 'clips';
+
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 114;
+      const BREATH_CYCLE_SEC = 14; // 4s inhale + 4s hold + 6s exhale
+      const BREATH_PHASE_DEFS = [
+        { id: '02_breath_inhale', duration: 4, sub: 'お腹がやさしく膨らむのを感じて' },
+        { id: '03_breath_hold',   duration: 4, sub: '胸の奥の静けさをそのままに' },
+        { id: '04_breath_exhale', duration: 6, sub: '体の重みを布団へ預けながら' }
+      ];
+
+      const BODY_SCAN_IDS = ['06_body_lower', '07_body_torso', '08_body_upper', '09_body_head'];
+      const MODE_LABELS = {
+        breathing: '4-4-6呼吸法',
+        bodyscan: 'ボディスキャン',
+        free: 'フリー瞑想'
+      };
+
+      const appState = {
+        durationMin: 7,
+        mode: 'breathing',       // 'breathing' | 'bodyscan' | 'free'
+        soundType: '528hz',      // '528hz' | 'rain' | 'silent'
+        ambientVolume: 0.45,     // 0.0 - 1.0
+        sleepFadeout: true,      // Default ON
+        voiceEnabled: true,      // Default ON
+        voiceVolume: 0.80,       // 0.1 - 1.0
+        speechFallback: false,   // Default OFF: subtitle-only unless user explicitly enables browser TTS
+
+        // Runtime session variables
+        isRunning: false,
+        isPaused: false,
+        isDimmed: false,
+        sessionToken: 0,
+        totalSeconds: 420,
+        elapsedSeconds: 0,
+        breathStartSec: 12.0,
+        lastFrameTime: 0,
+        rafId: null,
+        dimHintTimeout: null,
+        cues: [],
+        lastSilentBreathPhase: -1,
+        fadeStarted: false,
+        previewingClipId: null,
+      };
+
+      /* ---------------------------------------------------------
+       * 2. DOM ELEMENTS
+       * --------------------------------------------------------- */
+      const els = {
+        header: document.getElementById('app-header'),
+        statsDisplay: document.getElementById('stats-display'),
+        viewSetup: document.getElementById('view-setup'),
+        viewSession: document.getElementById('view-session'),
+        viewComplete: document.getElementById('view-complete'),
+
+        durationBtns: document.querySelectorAll('.duration-btn'),
+        modeBtns: document.querySelectorAll('.mode-btn'),
+        soundBtns: document.querySelectorAll('.sound-btn'),
+
+        audioStatusBadge: document.getElementById('audio-status-badge'),
+        toggleVoiceGuide: document.getElementById('toggle-voice-guide'),
+        voiceSettingsBody: document.getElementById('voice-settings-body'),
+        voiceVolumeSlider: document.getElementById('voice-volume-slider'),
+        voiceVolumeValue: document.getElementById('voice-volume-value'),
+        btnTestIntro: document.getElementById('btn-test-intro'),
+        testIntroIconPlay: document.getElementById('test-intro-icon-play'),
+        testIntroIconStop: document.getElementById('test-intro-icon-stop'),
+        testIntroLabel: document.getElementById('test-intro-label'),
+        btnOpenAudioManager: document.getElementById('btn-open-audio-manager'),
+
+        volumeSlider: document.getElementById('volume-slider'),
+        volumeValue: document.getElementById('volume-value'),
+        ambientVolumeWrap: document.getElementById('ambient-volume-wrap'),
+        toggleSleepMode: document.getElementById('toggle-sleep-mode'),
+
+        btnStart: document.getElementById('btn-start'),
+        btnPause: document.getElementById('btn-pause'),
+        btnStop: document.getElementById('btn-stop'),
+        btnDimScreen: document.getElementById('btn-dim-screen'),
+        btnSessionVoice: document.getElementById('btn-session-voice'),
+        sessionVoiceSlider: document.getElementById('session-voice-slider'),
+        sessionVoiceVal: document.getElementById('session-voice-val'),
+        sessionVolumeSlider: document.getElementById('session-volume-slider'),
+        sessionAmbientVal: document.getElementById('session-ambient-val'),
+
+        sessionModeBadge: document.getElementById('session-mode-badge'),
+        sessionAudioSourceTag: document.getElementById('session-audio-source-tag'),
+        sessionSleepBadge: document.getElementById('session-sleep-badge'),
+        orbHalo: document.getElementById('orb-halo'),
+        orbCore: document.getElementById('orb-core'),
+        progressRing: document.getElementById('progress-ring'),
+        timerDisplay: document.getElementById('timer-display'),
+        phaseCountdown: document.getElementById('phase-countdown'),
+        guidePrimary: document.getElementById('guide-primary'),
+        guideSecondary: document.getElementById('guide-secondary'),
+        bodyscanDots: document.getElementById('bodyscan-dots'),
+
+        // Audio Manager Modal
+        audioManagerModal: document.getElementById('audio-manager-modal'),
+        modalStatusSummary: document.getElementById('modal-status-summary'),
+        btnCloseAudioManager: document.getElementById('btn-close-audio-manager'),
+        audioFileInput: document.getElementById('audio-file-input'),
+        btnImportFiles: document.getElementById('btn-import-files'),
+        btnRescanServer: document.getElementById('btn-rescan-server'),
+        toggleSpeechFallback: document.getElementById('toggle-speech-fallback'),
+        clipListContainer: document.getElementById('clip-list-container'),
+        idbCountLabel: document.getElementById('idb-count-label'),
+        clearDefaultRow: document.getElementById('clear-default-row'),
+        clearConfirmRow: document.getElementById('clear-confirm-row'),
+        btnRequestClearAll: document.getElementById('btn-request-clear-all'),
+        btnCancelClearAll: document.getElementById('btn-cancel-clear-all'),
+        btnConfirmClearAll: document.getElementById('btn-confirm-clear-all'),
+
+        // Dim & Complete
+        dimOverlay: document.getElementById('dim-overlay'),
+        dimOrb: document.getElementById('dim-orb'),
+        dimHint: document.getElementById('dim-hint'),
+        completeTitle: document.getElementById('complete-title'),
+        completeMessage: document.getElementById('complete-message'),
+        completeSummary: document.getElementById('complete-summary'),
+        btnBackHome: document.getElementById('btn-back-home'),
+        toast: document.getElementById('toast'),
+      };
+
+      /* ---------------------------------------------------------
+       * 3. TOAST, STATS & PREFERENCE PERSISTENCE
+       * --------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg, durationMs = 2600) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('opacity-0');
+        els.toast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100');
+          els.toast.classList.add('opacity-0');
+        }, durationMs);
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_STATS_KEY);
+          if (!raw) return { count: 0, totalMinutes: 0 };
+          const parsed = JSON.parse(raw);
+          return {
+            count: Number(parsed.count) || 0,
+            totalMinutes: Number(parsed.totalMinutes) || 0,
+          };
+        } catch (err) {
+          return { count: 0, totalMinutes: 0 };
+        }
+      }
+
+      function saveSessionRecord(minutesCompleted) {
+        try {
+          const stats = loadStats();
+          stats.count += 1;
+          stats.totalMinutes += Math.max(1, Math.round(minutesCompleted));
+          localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(stats));
+          renderStats(stats);
+        } catch (err) {}
+      }
+
+      function renderStats(statsObj) {
+        const stats = statsObj || loadStats();
+        els.statsDisplay.textContent = `累計 ${stats.count}回 ・ ${stats.totalMinutes}分`;
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFS_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if ([5, 7, 10].includes(p.durationMin)) appState.durationMin = p.durationMin;
+          if (['breathing', 'bodyscan', 'free'].includes(p.mode)) appState.mode = p.mode;
+          if (['528hz', 'rain', 'silent'].includes(p.soundType)) appState.soundType = p.soundType;
+          if (typeof p.ambientVolume === 'number') appState.ambientVolume = Math.max(0, Math.min(1, p.ambientVolume));
+          if (typeof p.voiceVolume === 'number') appState.voiceVolume = Math.max(0.1, Math.min(1, p.voiceVolume));
+          if (typeof p.sleepFadeout === 'boolean') appState.sleepFadeout = p.sleepFadeout;
+          if (typeof p.voiceEnabled === 'boolean') appState.voiceEnabled = p.voiceEnabled;
+          if (typeof p.speechFallback === 'boolean') appState.speechFallback = p.speechFallback;
+        } catch (err) {}
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify({
+            durationMin: appState.durationMin,
+            mode: appState.mode,
+            soundType: appState.soundType,
+            ambientVolume: appState.ambientVolume,
+            voiceVolume: appState.voiceVolume,
+            sleepFadeout: appState.sleepFadeout,
+            voiceEnabled: appState.voiceEnabled,
+            speechFallback: appState.speechFallback,
+          }));
+        } catch (err) {}
+      }
+
+      /* ---------------------------------------------------------
+       * 4. INDEXEDDB STORAGE + ./audio/ SERVER AUTO-DETECTOR
+       *    Priority: (1) IndexedDB -> (2) ./audio/{id}.mp3|.wav -> (3) Subtitle / Optional Speech
+       * --------------------------------------------------------- */
+      const ClipStore = {
+        db: null,
+        idbAvailable: true,
+        // Memory mirrors:
+        // idbRecords: id -> { id, fileName, mimeType, arrayBuffer, updatedAt }
+        idbRecords: new Map(),
+        // serverUrls: id -> './audio/01_intro.mp3' (detected on HTTP/HTTPS)
+        serverUrls: new Map(),
+        // Decoded Web Audio buffers cached by id
+        decodedBuffers: new Map(),
+
+        async openDB() {
+          if (this.db) return this.db;
+          if (typeof indexedDB === 'undefined') {
+            this.idbAvailable = false;
+            return null;
+          }
+          return new Promise((resolve) => {
+            try {
+              const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+              req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(IDB_STORE)) {
+                  db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+                }
+              };
+              req.onsuccess = (e) => {
+                this.db = e.target.result;
+                resolve(this.db);
+              };
+              req.onerror = () => {
+                this.idbAvailable = false;
+                resolve(null);
+              };
+            } catch (err) {
+              this.idbAvailable = false;
+              resolve(null);
+            }
+          });
+        },
+
+        async loadAllFromIndexedDB() {
+          const db = await this.openDB();
+          if (!db) return;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const store = tx.objectStore(IDB_STORE);
+              const req = store.getAll();
+              req.onsuccess = () => {
+                const rows = req.result || [];
+                this.idbRecords.clear();
+                rows.forEach((row) => {
+                  if (row && row.id && CLIP_BY_ID[row.id] && row.arrayBuffer) {
+                    this.idbRecords.set(row.id, row);
+                  }
+                });
+                resolve();
+              };
+              req.onerror = () => resolve();
+            } catch (err) {
+              resolve();
+            }
+          });
+        },
+
+        async saveClipToIndexedDB(record) {
+          // Always store in memory map immediately so playback works even in private mode
+          this.idbRecords.set(record.id, record);
+          this.decodedBuffers.delete(record.id);
+
+          const db = await this.openDB();
+          if (!db) return false;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put(record);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (err) {
+              resolve(false);
+            }
+          });
+        },
+
+        async clearAllIndexedDB() {
+          this.idbRecords.clear();
+          this.decodedBuffers.clear();
+
+          const db = await this.openDB();
+          if (!db) return;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (err) {
+              resolve();
+            }
+          });
+        },
+
+        /**
+         * Probes ./audio/{id}.mp3 and ./audio/{id}.wav quietly.
+         * Safely skips or ignores errors when opened via file:// protocol.
+         */
+        async scanServerAudioFolder() {
+          this.serverUrls.clear();
+
+          // On file:// direct open, fetch to relative paths is blocked by browser CORS policy.
+          // Gracefully skip without throwing errors and rely cleanly on IndexedDB.
+          if (window.location.protocol === 'file:') {
+            return;
+          }
+
+          const probeOne = async (clip) => {
+            const candidates = [`./audio/${clip.id}.mp3`, `./audio/${clip.id}.wav`];
+            for (const url of candidates) {
+              try {
+                // Use HEAD first for minimal bandwidth; fallback to ranged GET if server rejects HEAD
+                let res = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+                if (res.status === 405) {
+                  res = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-15' } });
+                }
+                if (res.ok) {
+                  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                  // Guard against SPA fallback returning text/html 200 OK
+                  if (!contentType.includes('text/html')) {
+                    this.serverUrls.set(clip.id, url);
+                    return;
+                  }
+                }
+              } catch (err) {
+                // Silently ignore network/CORS/offline errors
+              }
+            }
+          };
+
+          await Promise.all(AUDIO_CLIPS.map(probeOne));
+        },
+
+        /**
+         * Returns the source status of a given clip ID:
+         * 'idb' | 'server' | 'missing'
+         */
+        getClipSource(id) {
+          if (this.idbRecords.has(id)) return 'idb';
+          if (this.serverUrls.has(id)) return 'server';
+          return 'missing';
+        },
+
+        getSummaryCounts() {
+          let idbCount = 0;
+          let serverOnlyCount = 0;
+          let serverTotalCount = 0;
+          let readyCount = 0;
+
+          AUDIO_CLIPS.forEach((c) => {
+            const hasIdb = this.idbRecords.has(c.id);
+            const hasServer = this.serverUrls.has(c.id);
+            if (hasIdb) idbCount += 1;
+            if (hasServer) serverTotalCount += 1;
+            if (!hasIdb && hasServer) serverOnlyCount += 1;
+            if (hasIdb || hasServer) readyCount += 1;
+          });
+
+          return { idbCount, serverOnlyCount, serverTotalCount, readyCount, total: AUDIO_CLIPS.length };
+        },
+
+        /**
+         * Fetches ArrayBuffer for a clip following strict priority:
+         * 1. IndexedDB -> 2. ./audio/{id}.mp3 or .wav -> 3. null
+         */
+        async getRawArrayBuffer(id) {
+          // Priority 1: IndexedDB saved file
+          const idbRec = this.idbRecords.get(id);
+          if (idbRec && idbRec.arrayBuffer) {
+            // Return a copy so decodeAudioData never detaches our stored buffer
+            return idbRec.arrayBuffer.slice(0);
+          }
+
+          // Priority 2: ./audio/{id}.mp3 or ./audio/{id}.wav
+          if (window.location.protocol !== 'file:') {
+            const urlsToTry = this.serverUrls.has(id)
+              ? [this.serverUrls.get(id)]
+              : [`./audio/${id}.mp3`, `./audio/${id}.wav`];
+
+            for (const url of urlsToTry) {
+              try {
+                const res = await fetch(url);
+                if (res.ok) {
+                  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                  if (!contentType.includes('text/html')) {
+                    const buf = await res.arrayBuffer();
+                    if (buf && buf.byteLength > 64) {
+                      this.serverUrls.set(id, url);
+                      return buf;
+                    }
+                  }
+                }
+              } catch (err) {
+                // Gracefully ignore fetch error
+              }
+            }
+          }
+
+          return null;
+        },
+
+        /**
+         * Returns a decoded AudioBuffer cached in memory for instant glitch-free playback.
+         */
+        async getDecodedBuffer(id) {
+          if (this.decodedBuffers.has(id)) {
+            return this.decodedBuffers.get(id);
+          }
+
+          const rawBuf = await this.getRawArrayBuffer(id);
+          if (!rawBuf) return null;
+
+          const decoded = await AudioEngine.decodeArrayBuffer(rawBuf);
+          if (decoded) {
+            this.decodedBuffers.set(id, decoded);
+          }
+          return decoded;
+        },
+
+        /**
+         * Pre-decodes a list of clip IDs into AudioBuffers ahead of time so session playback has zero latency.
+         */
+        async predecodeIds(ids) {
+          await Promise.all(ids.map((id) => this.getDecodedBuffer(id).catch(() => null)));
+        },
+
+        /**
+         * Matches user-selected audio files by filename prefix (e.g., "01_intro...")
+         * and persists them in IndexedDB.
+         */
+        async importFiles(fileList) {
+          const files = Array.from(fileList || []);
+          let matchedCount = 0;
+          let unmatchedNames = [];
+
+          for (const file of files) {
+            const baseName = (file.name || '').replace(/\.[^/.]+$/, '').trim().toLowerCase();
+            // Match exact prefix of the 12 defined IDs (longest match first)
+            const matchedClip = AUDIO_CLIPS.find((c) => baseName.startsWith(c.id.toLowerCase()));
+
+            if (!matchedClip) {
+              unmatchedNames.push(file.name);
+              continue;
+            }
+
+            try {
+              const arrayBuffer = await file.arrayBuffer();
+              await this.saveClipToIndexedDB({
+                id: matchedClip.id,
+                fileName: file.name,
+                mimeType: file.type || 'audio/mpeg',
+                size: file.size,
+                arrayBuffer,
+                updatedAt: Date.now()
+              });
+              matchedCount += 1;
+            } catch (err) {
+              unmatchedNames.push(file.name);
+            }
+          }
+
+          return { matchedCount, unmatchedCount: unmatchedNames.length, total: files.length };
+        }
+      };
+
+      /* ---------------------------------------------------------
+       * 5. SINGLE-AUDIOCONTEXT WEB AUDIO ENGINE
+       *    - Shared AudioContext + guideGainNode + ambientDuckGain
+       *    - Mobile Autoplay Unlock (synchronous resume + 1-sample silent ping)
+       *    - Smooth Auto-Ducking & Overlap-Free Guide Fade-Stop
+       *    - Real-Time 528Hz Harmonics, Night Rain & Singing Bowl
+       * --------------------------------------------------------- */
+      const AudioEngine = {
+        ctx: null,
+        guideGainNode: null,
+        ambientMasterGain: null,
+        ambientDuckGain: null,
+        activeAmbientNodes: [],
+        activeGuideSource: null,
+        activeGuideCueGain: null,
+        isAmbientPlaying: false,
+        isDucked: false,
+        currentFadeFactor: 1.0,
+
+        speechSupported: typeof window !== 'undefined' && 'speechSynthesis' in window,
+        jaVoice: null,
+
+        initSpeechFallbackVoice() {
+          if (!this.speechSupported) return;
+          const pick = () => {
+            try {
+              const voices = window.speechSynthesis.getVoices() || [];
+              const ja = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+              if (ja.length > 0) {
+                this.jaVoice = ja.find((v) => /kyoko|o-ren|nanami|haruka|google/i.test(v.name)) || ja[0];
+              }
+            } catch (err) {}
+          };
+          pick();
+          if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+            window.speechSynthesis.onvoiceschanged = pick;
+          }
+        },
+
+        /**
+         * Synchronously creates/resumes the single AudioContext and plays a 1-sample
+         * silent buffer directly inside a user tap handler to unlock iOS Safari & Android Chrome.
+         */
+        unlockAudio() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+
+            if (!this.ctx) {
+              this.ctx = new AudioCtx();
+              this.guideGainNode = this.ctx.createGain();
+              this.guideGainNode.gain.setValueAtTime(appState.voiceVolume, this.ctx.currentTime);
+              this.guideGainNode.connect(this.ctx.destination);
+            }
+
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+
+            // 1-sample silent buffer playback for strict iOS Safari unlock
+            const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+            const silentSrc = this.ctx.createBufferSource();
+            silentSrc.buffer = silentBuf;
+            silentSrc.connect(this.ctx.destination);
+            silentSrc.start(0);
+
+            // Also unlock Web Speech API only if fallback toggle is explicitly enabled
+            if (appState.speechFallback && this.speechSupported) {
+              try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance('');
+                u.lang = 'ja-JP';
+                u.volume = 0;
+                window.speechSynthesis.speak(u);
+              } catch (e) {}
+            }
+
+            return true;
+          } catch (err) {
+            return false;
+          }
+        },
+
+        /**
+         * Safe cross-browser decodeAudioData wrapper (handles Promise & legacy Safari callback).
+         */
+        async decodeArrayBuffer(arrayBuffer) {
+          if (!this.ctx) this.unlockAudio();
+          if (!this.ctx || !arrayBuffer) return null;
+
+          try {
+            return await new Promise((resolve) => {
+              const maybePromise = this.ctx.decodeAudioData(
+                arrayBuffer,
+                (decoded) => resolve(decoded),
+                () => resolve(null)
+              );
+              if (maybePromise && typeof maybePromise.then === 'function') {
+                maybePromise.then(resolve).catch(() => resolve(null));
+              }
+            });
+          } catch (err) {
+            return null;
+          }
+        },
+
+        /**
+         * Smoothly fades out and stops any currently playing guide audio so cues never overlap.
+         */
+        stopGuide(immediate = false) {
+          if (this.activeGuideSource) {
+            const src = this.activeGuideSource;
+            const cueGain = this.activeGuideCueGain;
+            this.activeGuideSource = null;
+            this.activeGuideCueGain = null;
+
+            try {
+              if (!immediate && cueGain && this.ctx) {
+                const now = this.ctx.currentTime;
+                cueGain.gain.cancelScheduledValues(now);
+                cueGain.gain.setValueAtTime(Math.max(0.0001, cueGain.gain.value), now);
+                cueGain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+                setTimeout(() => {
+                  try { src.stop(); } catch (e) {}
+                  try { src.disconnect(); } catch (e) {}
+                  try { cueGain.disconnect(); } catch (e) {}
+                }, 140);
+              } else {
+                try { src.stop(); } catch (e) {}
+                try { src.disconnect(); } catch (e) {}
+                try { if (cueGain) cueGain.disconnect(); } catch (e) {}
+              }
+            } catch (e) {}
+          }
+
+          if (this.speechSupported) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+
+          this.setDucking(false);
+        },
+
+        /**
+         * Plays a clip by ID via Web Audio API (decodeAudioData -> AudioBufferSourceNode).
+         * Falls back to optional Web Speech API ONLY if speechFallback toggle is ON.
+         * Returns 'audio' | 'speech' | 'subtitle' indicating how it was delivered.
+         */
+        async playClipById(id, { fadeFactor = 1.0, onEnded = null } = {}) {
+          const clip = CLIP_BY_ID[id];
+          if (!clip) {
+            if (onEnded) onEnded();
+            return 'subtitle';
+          }
+
+          // Smoothly fade-stop any overlapping previous guide first
+          this.stopGuide(false);
+
+          const buffer = await ClipStore.getDecodedBuffer(id);
+          if (buffer && this.ctx && this.guideGainNode) {
+            if (this.ctx.state === 'suspended') {
+              try { await this.ctx.resume(); } catch (e) {}
+            }
+
+            const now = this.ctx.currentTime;
+            this.setGuideVolume(appState.voiceVolume, fadeFactor);
+
+            const src = this.ctx.createBufferSource();
+            src.buffer = buffer;
+
+            const cueGain = this.ctx.createGain();
+            // Gentle 20ms fade-in prevents click artifacts
+            cueGain.gain.setValueAtTime(0.0001, now);
+            cueGain.gain.linearRampToValueAtTime(1.0, now + 0.025);
+
+            src.connect(cueGain);
+            cueGain.connect(this.guideGainNode);
+
+            this.activeGuideSource = src;
+            this.activeGuideCueGain = cueGain;
+            this.setDucking(true);
+
+            src.onended = () => {
+              if (this.activeGuideSource === src) {
+                this.activeGuideSource = null;
+                this.activeGuideCueGain = null;
+                this.setDucking(false);
+              }
+              try { src.disconnect(); } catch (e) {}
+              try { cueGain.disconnect(); } catch (e) {}
+              if (onEnded) onEnded();
+            };
+
+            try {
+              src.start(now);
+              return 'audio';
+            } catch (err) {
+              this.setDucking(false);
+              if (onEnded) onEnded();
+              return 'subtitle';
+            }
+          }
+
+          // Optional browser TTS fallback (OFF by default)
+          if (appState.speechFallback && this.speechSupported) {
+            this._speakFallback(clip.text, fadeFactor, onEnded);
+            return 'speech';
+          }
+
+          // Subtitle-only fallback
+          if (onEnded) onEnded();
+          return 'subtitle';
+        },
+
+        _speakFallback(text, fadeFactor, onEnded) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ja-JP';
+            if (this.jaVoice) utter.voice = this.jaVoice;
+            utter.rate = 0.78;
+            utter.pitch = 0.88;
+            utter.volume = Math.max(0.05, Math.min(1.0, appState.voiceVolume * fadeFactor));
+
+            this.setDucking(true);
+            let done = false;
+            const finish = () => {
+              if (done) return;
+              done = true;
+              this.setDucking(false);
+              if (onEnded) onEnded();
+            };
+            utter.onend = finish;
+            utter.onerror = finish;
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            this.setDucking(false);
+            if (onEnded) onEnded();
+          }
+        },
+
+        /**
+         * Auto-ducking: smoothly lowers ambient level while voice guide speaks,
+         * and smoothly restores it afterward.
+         */
+        setDucking(active) {
+          this.isDucked = active;
+          if (!this.ctx || !this.ambientDuckGain) return;
+          const now = this.ctx.currentTime;
+          const target = active ? 0.38 : 1.0;
+          const tc = active ? 0.28 : 0.75;
+          try {
+            this.ambientDuckGain.gain.setTargetAtTime(target, now, tc);
+          } catch (e) {}
+        },
+
+        setGuideVolume(userVol, fadeFactor = 1.0) {
+          if (!this.ctx || !this.guideGainNode) return;
+          const now = this.ctx.currentTime;
+          const target = Math.max(0.0001, userVol * fadeFactor);
+          try {
+            this.guideGainNode.gain.setTargetAtTime(target, now, 0.1);
+          } catch (e) {}
+        },
+
+        startAmbient(type, volume) {
+          this.stopAmbient(true);
+          this.currentFadeFactor = 1.0;
+          if (type === 'silent') return;
+          if (!this.unlockAudio()) return;
+
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+
+          const duckGain = ctx.createGain();
+          duckGain.gain.setValueAtTime(this.isDucked ? 0.38 : 1.0, now);
+          duckGain.connect(ctx.destination);
+          this.ambientDuckGain = duckGain;
+
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          const targetVol = Math.max(0.0001, volume * 0.44);
+          master.gain.exponentialRampToValueAtTime(targetVol, now + 2.4);
+          master.connect(duckGain);
+          this.ambientMasterGain = master;
+
+          if (type === '528hz') {
+            this._build528Drone(ctx, master, now);
+          } else if (type === 'rain') {
+            this._buildNightRain(ctx, master, now);
+          }
+
+          this.isAmbientPlaying = true;
+        },
+
+        _build528Drone(ctx, dest, now) {
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(840, now);
+          filter.Q.setValueAtTime(0.65, now);
+          filter.connect(dest);
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(0.07, now);
+          lfoGain.gain.setValueAtTime(145, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start(now);
+
+          const ampLfo = ctx.createOscillator();
+          const ampLfoGain = ctx.createGain();
+          ampLfo.type = 'sine';
+          ampLfo.frequency.setValueAtTime(0.055, now);
+          ampLfoGain.gain.setValueAtTime(0.035, now);
+          ampLfo.start(now);
+
+          this.activeAmbientNodes.push(filter, lfo, lfoGain, ampLfo, ampLfoGain);
+
+          const voices = [
+            { freq: 132.0, gain: 0.16 },
+            { freq: 264.0, gain: 0.24 },
+            { freq: 528.0, gain: 0.20 },
+            { freq: 528.7, gain: 0.14 },
+            { freq: 396.0, gain: 0.08 },
+          ];
+
+          voices.forEach((v, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(v.freq, now);
+            g.gain.setValueAtTime(v.gain, now);
+            if (idx === 2 || idx === 3) {
+              ampLfo.connect(ampLfoGain);
+              ampLfoGain.connect(g.gain);
+            }
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now);
+            this.activeAmbientNodes.push(osc, g);
+          });
+        },
+
+        _buildNightRain(ctx, dest, now) {
+          const sampleRate = ctx.sampleRate;
+          const length = sampleRate * 6;
+          const buffer = ctx.createBuffer(2, length, sampleRate);
+
+          for (let ch = 0; ch < 2; ch++) {
+            const output = buffer.getChannelData(ch);
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            let lastOut = 0;
+            for (let i = 0; i < length; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.99886 * b0 + white * 0.0555179;
+              b1 = 0.99332 * b1 + white * 0.0750759;
+              b2 = 0.96900 * b2 + white * 0.1538520;
+              b3 = 0.86650 * b3 + white * 0.3104856;
+              b4 = 0.55000 * b4 + white * 0.5329522;
+              b5 = -0.7616 * b5 - white * 0.0168980;
+              const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+              b6 = white * 0.115926;
+
+              lastOut = (lastOut + 0.03 * white) / 1.03;
+              const brown = lastOut * 0.85;
+
+              let env = 1.0;
+              const fadeSamples = sampleRate * 0.15;
+              if (i < fadeSamples) env = i / fadeSamples;
+              else if (i > length - fadeSamples) env = (length - i) / fadeSamples;
+
+              output[i] = (pink * 0.55 + brown * 0.45) * env;
+            }
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const highpass = ctx.createBiquadFilter();
+          highpass.type = 'highpass';
+          highpass.frequency.setValueAtTime(95, now);
+
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.setValueAtTime(700, now);
+          lowpass.Q.setValueAtTime(0.5, now);
+
+          const breezeLfo = ctx.createOscillator();
+          const breezeGain = ctx.createGain();
+          breezeLfo.type = 'sine';
+          breezeLfo.frequency.setValueAtTime(0.08, now);
+          breezeGain.gain.setValueAtTime(135, now);
+          breezeLfo.connect(breezeGain);
+          breezeGain.connect(lowpass.frequency);
+
+          const rainGain = ctx.createGain();
+          rainGain.gain.setValueAtTime(1.15, now);
+
+          src.connect(highpass);
+          highpass.connect(lowpass);
+          lowpass.connect(rainGain);
+          rainGain.connect(dest);
+
+          src.start(now);
+          breezeLfo.start(now);
+
+          this.activeAmbientNodes.push(src, highpass, lowpass, breezeLfo, breezeGain, rainGain);
+        },
+
+        setAmbientVolume(volume, fadeFactor = 1.0) {
+          this.currentFadeFactor = fadeFactor;
+          if (!this.ctx || !this.ambientMasterGain) return;
+          const now = this.ctx.currentTime;
+          const target = Math.max(0.0001, volume * 0.44 * fadeFactor);
+          try {
+            this.ambientMasterGain.gain.setTargetAtTime(target, now, 0.12);
+          } catch (e) {}
+        },
+
+        setPaused(paused, currentVolume, fadeFactor = 1.0) {
+          if (!this.ctx || !this.ambientMasterGain) return;
+          const now = this.ctx.currentTime;
+          const target = paused ? 0.0001 : Math.max(0.0001, currentVolume * 0.44 * fadeFactor);
+          try {
+            this.ambientMasterGain.gain.setTargetAtTime(target, now, 0.15);
+          } catch (e) {}
+        },
+
+        stopAmbient(immediate = false) {
+          if (this.ctx && this.ambientMasterGain && !immediate) {
+            try {
+              const now = this.ctx.currentTime;
+              this.ambientMasterGain.gain.cancelScheduledValues(now);
+              this.ambientMasterGain.gain.setTargetAtTime(0.0001, now, 0.08);
+            } catch (e) {}
+          }
+
+          const nodes = this.activeAmbientNodes;
+          const oldMaster = this.ambientMasterGain;
+          const oldDuck = this.ambientDuckGain;
+          this.activeAmbientNodes = [];
+          this.ambientMasterGain = null;
+          this.ambientDuckGain = null;
+          this.isAmbientPlaying = false;
+          this.isDucked = false;
+
+          const cleanup = () => {
+            nodes.forEach((node) => {
+              try { if (typeof node.stop === 'function') node.stop(); } catch (e) {}
+              try { node.disconnect(); } catch (e) {}
+            });
+            try { if (oldMaster) oldMaster.disconnect(); } catch (e) {}
+            try { if (oldDuck) oldDuck.disconnect(); } catch (e) {}
+          };
+
+          if (immediate) cleanup();
+          else setTimeout(cleanup, 300);
+        },
+
+        playSingingBowl(volume = 0.45) {
+          if (!this.unlockAudio()) return;
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+
+          const master = ctx.createGain();
+          const peak = Math.max(0.08, Math.min(0.36, volume * 0.40));
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.linearRampToValueAtTime(peak, now + 0.08);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+          master.connect(ctx.destination);
+
+          const partials = [
+            { freq: 220.0,  amp: 0.60, decay: 5.2 },
+            { freq: 221.3,  amp: 0.25, decay: 4.9 },
+            { freq: 604.5,  amp: 0.22, decay: 3.6 },
+            { freq: 1138.0, amp: 0.08, decay: 2.0 },
+          ];
+
+          partials.forEach((p) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(p.freq, now);
+            g.gain.setValueAtTime(p.amp, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+            osc.connect(g);
+            g.connect(master);
+            osc.start(now);
+            osc.stop(now + 5.8);
+          });
+        }
+      };
+
+      /* ---------------------------------------------------------
+       * 6. MODE-SPECIFIC GUIDE TIMELINE BUILDER
+       * --------------------------------------------------------- */
+      function getRequiredClipIdsForMode(mode, sleepFadeout) {
+        const ids = ['01_intro'];
+        if (mode === 'breathing') {
+          ids.push('02_breath_inhale', '03_breath_hold', '04_breath_exhale', '05_breath_free');
+        } else if (mode === 'bodyscan') {
+          ids.push(...BODY_SCAN_IDS);
+        } else {
+          ids.push('10_free_mid');
+        }
+        ids.push(sleepFadeout ? '11_end_sleep' : '12_end_awake');
+        return ids;
+      }
+
+      /**
+       * Builds the exact chronological cue list using actual decoded duration of 01_intro
+       * (when available) so subsequent cues never cut off the introduction.
+       */
+      function buildSessionTimeline(mode, durationMin, sleepFadeout, introDurationSec) {
+        const total = durationMin * 60;
+        const cues = [];
+
+        const addCue = (time, clipId, { secondary = '', bodyPartIdx = -1 } = {}) => {
+          const clip = CLIP_BY_ID[clipId];
+          if (!clip) return;
+          cues.push({
+            time: Math.max(0.5, time),
+            clipId,
+            primary: clip.text,
+            secondary,
+            bodyPartIdx,
+            fired: false
+          });
+        };
+
+        // 1. Common Intro at t = 2.0s
+        const introStart = 2.0;
+        addCue(introStart, '01_intro', {
+          secondary: 'ゆったりと身を委ねましょう'
+        });
+
+        // Calculate safe hand-off point right after intro concludes
+        const afterIntroSec = Math.max(12.0, Math.ceil(introStart + (introDurationSec || 9.0) + 1.5));
+        appState.breathStartSec = afterIntroSec;
+
+        // 2. Mode-specific schedules
+        if (mode === 'breathing') {
+          // Cycles 1 to 3: play 02_breath_inhale / 03_breath_hold / 04_breath_exhale at phase starts
+          for (let cycle = 0; cycle < 3; cycle++) {
+            const base = afterIntroSec + cycle * BREATH_CYCLE_SEC;
+            addCue(base + 0.0, '02_breath_inhale', { secondary: BREATH_PHASE_DEFS[0].sub });
+            addCue(base + 4.0, '03_breath_hold',   { secondary: BREATH_PHASE_DEFS[1].sub });
+            addCue(base + 8.0, '04_breath_exhale', { secondary: BREATH_PHASE_DEFS[2].sub });
+          }
+
+          // Cycle 4 start: play 05_breath_free once, then quiet light guidance only
+          const cycle4Start = afterIntroSec + 3 * BREATH_CYCLE_SEC;
+          if (cycle4Start < total - 55) {
+            addCue(cycle4Start, '05_breath_free', {
+              secondary: '光の膨らみと縮みに合わせて、静かに続けましょう'
+            });
+          }
+        } else if (mode === 'bodyscan') {
+          // Divide time from after intro to 1 minute before end into 4 equal parts
+          const scanStart = afterIntroSec;
+          const scanEnd = Math.max(scanStart + 80, total - 60);
+          const span = scanEnd - scanStart;
+          const stepInterval = span / 4;
+
+          BODY_SCAN_IDS.forEach((clipId, idx) => {
+            const cueTime = scanStart + idx * stepInterval;
+            const partName = CLIP_BY_ID[clipId].partName;
+            addCue(cueTime, clipId, {
+              secondary: `パート ${idx + 1} / 4 ・ ${partName}`,
+              bodyPartIdx: idx
+            });
+          });
+        } else if (mode === 'free') {
+          // Midpoint (50% elapsed): play 10_free_mid once
+          addCue(total * 0.5, '10_free_mid', {
+            secondary: '静けさの中で、今の呼吸をただ感じます'
+          });
+        }
+
+        // 3. Ending schedule
+        if (sleepFadeout) {
+          // Sleep mode ON: 11_end_sleep at 45s before end, fadeout begins at 30s before end
+          addCue(Math.max(afterIntroSec + 10, total - 45), '11_end_sleep', {
+            secondary: 'まもなく音と光が静かに溶けていきます'
+          });
+        } else {
+          // Sleep mode OFF: 12_end_awake at 10s before end
+          addCue(Math.max(afterIntroSec + 10, total - 10), '12_end_awake', {
+            secondary: '穏やかな余韻を味わいながら'
+          });
+        }
+
+        cues.sort((a, b) => a.time - b.time);
+        return cues;
+      }
+
+      /* ---------------------------------------------------------
+       * 7. SCREEN WAKE LOCK API (Graceful Silent Fallback)
+       * --------------------------------------------------------- */
+      const WakeLockManager = {
+        sentinel: null,
+
+        async request() {
+          if (!('wakeLock' in navigator)) return;
+          try {
+            this.sentinel = await navigator.wakeLock.request('screen');
+            this.sentinel.addEventListener('release', () => {
+              this.sentinel = null;
+            });
+          } catch (err) {
+            this.sentinel = null;
+          }
+        },
+
+        async release() {
+          if (!this.sentinel) return;
+          try { await this.sentinel.release(); } catch (err) {}
+          this.sentinel = null;
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && appState.isRunning && !appState.isPaused) {
+          WakeLockManager.request();
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * 8. UI RENDERING & AUDIO MANAGER MODAL
+       * --------------------------------------------------------- */
+      function formatTime(secFloat) {
+        const total = Math.max(0, Math.ceil(secFloat));
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function updateToggleSwitch(buttonEl, isOn, compact = false) {
+        buttonEl.setAttribute('aria-checked', String(isOn));
+        const knob = buttonEl.querySelector('.toggle-knob');
+        const onShift = compact ? 'translate-x-6' : 'translate-x-6';
+        if (isOn) {
+          buttonEl.classList.remove('bg-night-700');
+          buttonEl.classList.add('bg-amberwarm-400/85');
+          knob.classList.remove('translate-x-1', 'bg-[#a8aebf]');
+          knob.classList.add(onShift, 'bg-[#f5ede3]');
+        } else {
+          buttonEl.classList.remove('bg-amberwarm-400/85');
+          buttonEl.classList.add('bg-night-700');
+          knob.classList.remove(onShift, 'bg-[#f5ede3]');
+          knob.classList.add('translate-x-1', 'bg-[#a8aebf]');
+        }
+      }
+
+      function updateDurationUI() {
+        els.durationBtns.forEach((btn) => {
+          const selected = Number(btn.dataset.duration) === appState.durationMin;
+          btn.classList.toggle('border-amberwarm-300/60', selected);
+          btn.classList.toggle('bg-amberwarm-900/40', selected);
+          btn.classList.toggle('border-night-700/75', !selected);
+          btn.classList.toggle('bg-night-850/90', !selected);
+
+          const numSpan = btn.querySelector('span');
+          if (numSpan) {
+            numSpan.classList.toggle('text-amberwarm-300', selected);
+            numSpan.classList.toggle('text-[#e3dbd1]', !selected);
+          }
+        });
+      }
+
+      function updateModeUI() {
+        els.modeBtns.forEach((btn) => {
+          const selected = btn.dataset.mode === appState.mode;
+          btn.classList.toggle('border-amberwarm-300/60', selected);
+          btn.classList.toggle('bg-amberwarm-900/35', selected);
+          btn.classList.toggle('border-night-700/75', !selected);
+          btn.classList.toggle('bg-night-850/85', !selected);
+
+          const title = btn.querySelector('span.text-sm');
+          if (title) {
+            title.classList.toggle('text-amberwarm-300', selected);
+            title.classList.toggle('text-[#dfd7ce]', !selected);
+          }
+
+          const dot = btn.querySelector('.mode-dot');
+          if (dot) {
+            dot.classList.toggle('bg-amberwarm-300', selected);
+            dot.classList.toggle('shadow-[0_0_8px_rgba(232,184,120,0.65)]', selected);
+            dot.classList.toggle('bg-night-700', !selected);
+          }
+        });
+      }
+
+      function updateSoundUI() {
+        els.soundBtns.forEach((btn) => {
+          const selected = btn.dataset.sound === appState.soundType;
+          btn.classList.toggle('border-amberwarm-300/60', selected);
+          btn.classList.toggle('bg-amberwarm-900/40', selected);
+          btn.classList.toggle('text-amberwarm-300', selected);
+          btn.classList.toggle('border-night-700/75', !selected);
+          btn.classList.toggle('bg-night-900/75', !selected);
+          btn.classList.toggle('text-[#b8b3ac]', !selected);
+        });
+
+        const isSilent = appState.soundType === 'silent';
+        els.ambientVolumeWrap.classList.toggle('opacity-35', isSilent);
+        els.volumeSlider.disabled = isSilent;
+      }
+
+      function updateVoiceUI() {
+        updateToggleSwitch(els.toggleVoiceGuide, appState.voiceEnabled);
+        els.voiceSettingsBody.classList.toggle('hidden', !appState.voiceEnabled);
+
+        const volPct = Math.round(appState.voiceVolume * 100);
+        els.voiceVolumeSlider.value = volPct;
+        els.voiceVolumeValue.textContent = `${volPct}%`;
+
+        const ambPct = Math.round(appState.ambientVolume * 100);
+        els.volumeSlider.value = ambPct;
+        els.volumeValue.textContent = `${ambPct}%`;
+
+        updateToggleSwitch(els.toggleSpeechFallback, appState.speechFallback, true);
+      }
+
+      /**
+       * Refreshes audio readiness badges on Home Screen and inside the Management Modal.
+       */
+      function refreshAudioStatusUI() {
+        const { idbCount, serverOnlyCount, readyCount, total } = ClipStore.getSummaryCounts();
+
+        let badgeText = '';
+        let badgeClasses = '';
+
+        if (readyCount === total && idbCount === 0 && serverOnlyCount === total) {
+          badgeText = './audio/ 自動検出（12/12）';
+          badgeClasses = 'bg-sage-400/15 text-sage-300 border-sage-400/35';
+        } else if (readyCount === total) {
+          badgeText = `生成音声：${readyCount}/${total} 準備完了`;
+          badgeClasses = 'bg-amberwarm-900/60 text-amberwarm-300 border-amberwarm-300/40';
+        } else if (readyCount > 0) {
+          badgeText = `生成音声：${readyCount}/${total} 読込済`;
+          badgeClasses = 'bg-amberwarm-900/40 text-amberwarm-300/85 border-amberwarm-300/30';
+        } else {
+          badgeText = appState.speechFallback ? '未登録（内蔵音声で代用）' : '未登録（字幕モード）';
+          badgeClasses = 'bg-night-800 text-[#9ba2b5] border-night-700';
+        }
+
+        els.audioStatusBadge.className = `text-[10.5px] px-2 py-0.5 rounded-full border ${badgeClasses}`;
+        els.audioStatusBadge.textContent = badgeText;
+
+        els.modalStatusSummary.textContent =
+          `利用可能 ${readyCount}/${total}（IndexedDB: ${idbCount}件 / ./audio/: ${serverOnlyCount}件）`;
+        els.idbCountLabel.textContent = `IndexedDB保存済み：${idbCount}件`;
+        els.btnRequestClearAll.disabled = idbCount === 0;
+        els.btnRequestClearAll.classList.toggle('opacity-40', idbCount === 0);
+
+        renderClipList();
+      }
+
+      /**
+       * Renders all 12 clip status rows with individual preview buttons inside the modal.
+       */
+      function renderClipList() {
+        els.clipListContainer.innerHTML = '';
+
+        AUDIO_CLIPS.forEach((clip) => {
+          const source = ClipStore.getClipSource(clip.id);
+          const isPlayingThis = appState.previewingClipId === clip.id;
+
+          let statusLabel = '未登録';
+          let statusClass = 'bg-night-800 text-[#868da1] border-night-700/80';
+          if (source === 'idb') {
+            statusLabel = 'IndexedDB保存済み';
+            statusClass = 'bg-amberwarm-900/50 text-amberwarm-300 border-amberwarm-300/35';
+          } else if (source === 'server') {
+            statusLabel = 'サーバー配置検出';
+            statusClass = 'bg-sage-400/15 text-sage-300 border-sage-400/35';
+          }
+
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-2xl bg-night-850/90 border border-night-700/65 flex items-center justify-between gap-2.5';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+
+          const topLine = document.createElement('div');
+          topLine.className = 'flex items-center flex-wrap gap-1.5';
+
+          const idSpan = document.createElement('code');
+          idSpan.className = 'text-[11px] font-medium text-[#e6ddd2]';
+          idSpan.textContent = clip.id;
+
+          const badge = document.createElement('span');
+          badge.className = `text-[10px] px-1.5 py-0.5 rounded-md border ${statusClass}`;
+          badge.textContent = statusLabel;
+
+          topLine.appendChild(idSpan);
+          topLine.appendChild(badge);
+
+          const textP = document.createElement('p');
+          textP.className = 'text-[11px] text-[#8a90a3] mt-1 leading-snug line-clamp-2';
+          textP.textContent = clip.text;
+
+          info.appendChild(topLine);
+          info.appendChild(textP);
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.setAttribute('aria-label', `${clip.id}を試聴`);
+          const canPlay = source !== 'missing' || appState.speechFallback;
+          playBtn.className = `w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-all active:scale-95 ${
+            isPlayingThis
+              ? 'bg-amberwarm-300/20 border-amberwarm-300 text-amberwarm-300'
+              : canPlay
+                ? 'bg-night-900 border-night-700/80 text-amberwarm-300 hover:border-amberwarm-300/50'
+                : 'bg-night-900/60 border-night-800 text-[#52586b]'
+          }`;
+          playBtn.innerHTML = isPlayingThis
+            ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>'
+            : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+
+          playBtn.addEventListener('click', () => handleClipPreview(clip.id));
+
+          row.appendChild(info);
+          row.appendChild(playBtn);
+          els.clipListContainer.appendChild(row);
+        });
+      }
+
+      function updateTestIntroButtonUI() {
+        const isPlayingIntro = appState.previewingClipId === '01_intro';
+        els.testIntroIconPlay.classList.toggle('hidden', isPlayingIntro);
+        els.testIntroIconStop.classList.toggle('hidden', !isPlayingIntro);
+        els.testIntroLabel.textContent = isPlayingIntro
+          ? '再生中…（タップで停止）'
+          : '音声をテスト再生（01_intro）';
+      }
+
+      function stopAnyPreview() {
+        appState.previewingClipId = null;
+        AudioEngine.stopGuide(false);
+        updateTestIntroButtonUI();
+        renderClipList();
+      }
+
+      async function handleClipPreview(clipId) {
+        // Toggle off if already playing this clip
+        if (appState.previewingClipId === clipId) {
+          stopAnyPreview();
+          return;
+        }
+
+        // Synchronously unlock Web Audio inside user gesture
+        AudioEngine.unlockAudio();
+
+        const source = ClipStore.getClipSource(clipId);
+        if (source === 'missing' && !appState.speechFallback) {
+          showToast(`${clipId} の音声ファイルが未登録です（音声ファイル管理から読み込んでください）`, 3200);
+          return;
+        }
+
+        appState.previewingClipId = clipId;
+        updateTestIntroButtonUI();
+        renderClipList();
+
+        const result = await AudioEngine.playClipById(clipId, {
+          fadeFactor: 1.0,
+          onEnded: () => {
+            if (appState.previewingClipId === clipId) {
+              appState.previewingClipId = null;
+              updateTestIntroButtonUI();
+              renderClipList();
+            }
+          }
+        });
+
+        if (result === 'subtitle') {
+          appState.previewingClipId = null;
+          updateTestIntroButtonUI();
+          renderClipList();
+          showToast('音声データのデコードに失敗しました。WAVまたはMP3形式をご確認ください');
+        }
+      }
+
+      function syncSessionVoiceUI() {
+        if (appState.voiceEnabled) {
+          els.btnSessionVoice.textContent = 'ガイド ON';
+          els.btnSessionVoice.classList.add('border-amberwarm-300/50', 'text-amberwarm-300', 'bg-amberwarm-900/35');
+          els.btnSessionVoice.classList.remove('border-night-700/70', 'text-[#8e8b85]', 'bg-night-900/75');
+          els.sessionVoiceSlider.disabled = false;
+          els.sessionVoiceSlider.classList.remove('opacity-35');
+        } else {
+          els.btnSessionVoice.textContent = 'ガイド OFF';
+          els.btnSessionVoice.classList.remove('border-amberwarm-300/50', 'text-amberwarm-300', 'bg-amberwarm-900/35');
+          els.btnSessionVoice.classList.add('border-night-700/70', 'text-[#8e8b85]', 'bg-night-900/75');
+          els.sessionVoiceSlider.disabled = true;
+          els.sessionVoiceSlider.classList.add('opacity-35');
+        }
+      }
+
+      function renderBodyScanDots(activeIndex) {
+        els.bodyscanDots.innerHTML = '';
+        BODY_SCAN_IDS.forEach((id, idx) => {
+          const dot = document.createElement('span');
+          dot.className = idx === activeIndex
+            ? 'w-6 h-1.5 rounded-full bg-sage-300 transition-all duration-500'
+            : idx < activeIndex
+              ? 'w-2 h-1.5 rounded-full bg-sage-400/45 transition-all duration-500'
+              : 'w-2 h-1.5 rounded-full bg-night-700 transition-all duration-500';
+          els.bodyscanDots.appendChild(dot);
+        });
+      }
+
+      let subtitleFadeTimer = null;
+      function setGuideText(primary, secondary) {
+        if (subtitleFadeTimer) clearTimeout(subtitleFadeTimer);
+        els.guidePrimary.style.opacity = '0';
+        els.guideSecondary.style.opacity = '0';
+        subtitleFadeTimer = setTimeout(() => {
+          els.guidePrimary.textContent = primary || '';
+          els.guideSecondary.textContent = secondary || '';
+          els.guidePrimary.style.opacity = '1';
+          els.guideSecondary.style.opacity = '1';
+        }, 240);
+      }
+
+      function switchView(viewName) {
+        els.viewSetup.classList.toggle('hidden', viewName !== 'setup');
+        els.viewSession.classList.toggle('hidden', viewName !== 'session');
+        els.viewComplete.classList.toggle('hidden', viewName !== 'complete');
+        els.header.style.opacity = viewName === 'session' ? '0.58' : '1';
+      }
+
+      /* ---------------------------------------------------------
+       * 9. ULTRA-DIM BEDSIDE MODE (おやすみ暗転)
+       * --------------------------------------------------------- */
+      function enterDimMode() {
+        if (!appState.isRunning) return;
+        appState.isDimmed = true;
+        els.dimOverlay.classList.remove('hidden');
+        els.dimHint.style.opacity = '1';
+
+        if (appState.dimHintTimeout) clearTimeout(appState.dimHintTimeout);
+        appState.dimHintTimeout = setTimeout(() => {
+          els.dimHint.style.opacity = '0';
+        }, 2400);
+      }
+
+      function exitDimMode() {
+        appState.isDimmed = false;
+        els.dimOverlay.classList.add('hidden');
+        if (appState.dimHintTimeout) {
+          clearTimeout(appState.dimHintTimeout);
+          appState.dimHintTimeout = null;
+        }
+      }
+
+      /* ---------------------------------------------------------
+       * 10. SESSION LIFECYCLE & ANIMATION LOOP
+       * --------------------------------------------------------- */
+      async function startSession() {
+        stopAnyPreview();
+
+        // 1. Synchronously unlock AudioContext inside direct tap event (critical for iOS Safari)
+        AudioEngine.unlockAudio();
+        AudioEngine.setGuideVolume(appState.voiceVolume, 1.0);
+
+        // 2. Initialize session state
+        const token = ++appState.sessionToken;
+        appState.isRunning = true;
+        appState.isPaused = false;
+        appState.totalSeconds = appState.durationMin * 60;
+        appState.elapsedSeconds = 0;
+        appState.lastSilentBreathPhase = -1;
+        appState.fadeStarted = false;
+
+        // 3. Start ambient sound & Wake Lock immediately so user gets instant calm feedback
+        AudioEngine.startAmbient(appState.soundType, appState.ambientVolume);
+        WakeLockManager.request();
+
+        // 4. Configure Session UI
+        const { readyCount } = ClipStore.getSummaryCounts();
+        els.sessionModeBadge.textContent = MODE_LABELS[appState.mode];
+        els.sessionAudioSourceTag.textContent = readyCount > 0 ? 'オフライン音声' : '字幕ガイド';
+        els.sessionSleepBadge.textContent = appState.sleepFadeout ? 'そのまま眠る ON' : '目覚め終了';
+
+        const ambPct = Math.round(appState.ambientVolume * 100);
+        els.sessionVolumeSlider.value = ambPct;
+        els.sessionAmbientVal.textContent = `${ambPct}%`;
+        els.sessionVolumeSlider.disabled = appState.soundType === 'silent';
+        els.sessionVolumeSlider.classList.toggle('opacity-35', appState.soundType === 'silent');
+
+        const voicePct = Math.round(appState.voiceVolume * 100);
+        els.sessionVoiceSlider.value = voicePct;
+        els.sessionVoiceVal.textContent = `${voicePct}%`;
+
+        els.btnPause.textContent = '一時停止';
+        els.viewSession.style.opacity = '1';
+        els.timerDisplay.textContent = formatTime(appState.totalSeconds);
+        els.progressRing.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        els.progressRing.style.strokeDashoffset = '0';
+        els.phaseCountdown.textContent = '';
+        els.guidePrimary.textContent = '静かな時間がはじまります。';
+        els.guideSecondary.textContent = '楽な姿勢で横になり、まぶたをそっと閉じましょう';
+        syncSessionVoiceUI();
+
+        if (appState.mode === 'bodyscan') {
+          els.bodyscanDots.classList.remove('hidden');
+          renderBodyScanDots(0);
+        } else {
+          els.bodyscanDots.classList.add('hidden');
+        }
+
+        // Build initial timeline right away, then refine intro hand-off duration once pre-decoded
+        const neededIds = getRequiredClipIdsForMode(appState.mode, appState.sleepFadeout);
+        const cachedIntro = ClipStore.decodedBuffers.get('01_intro');
+        appState.cues = buildSessionTimeline(
+          appState.mode,
+          appState.durationMin,
+          appState.sleepFadeout,
+          cachedIntro ? cachedIntro.duration : 9.0
+        );
+
+        switchView('session');
+        appState.lastFrameTime = performance.now();
+        appState.rafId = requestAnimationFrame(sessionTick);
+
+        // Pre-decode all required clips for this session in background
+        await ClipStore.predecodeIds(neededIds);
+        if (token !== appState.sessionToken || !appState.isRunning) return;
+
+        // If 01_intro wasn't decoded yet and has not passed breathStartSec, align schedule to actual intro length
+        const introBuf = ClipStore.decodedBuffers.get('01_intro');
+        if (introBuf && !cachedIntro && appState.elapsedSeconds < 2.0) {
+          appState.cues = buildSessionTimeline(
+            appState.mode,
+            appState.durationMin,
+            appState.sleepFadeout,
+            introBuf.duration
+          );
+        }
+      }
+
+      function processScheduledCues(elapsed, sleepFadeFactor) {
+        const currentToken = appState.sessionToken;
+
+        for (let i = 0; i < appState.cues.length; i++) {
+          const cue = appState.cues[i];
+          if (!cue.fired && elapsed >= cue.time) {
+            cue.fired = true;
+
+            // Always show subtitle (hidden automatically when dim overlay is active)
+            setGuideText(cue.primary, cue.secondary);
+
+            if (cue.bodyPartIdx >= 0) {
+              renderBodyScanDots(cue.bodyPartIdx);
+              els.phaseCountdown.textContent = CLIP_BY_ID[cue.clipId].partName || '';
+            }
+
+            // Play pre-generated offline audio if voice guide is enabled
+            if (appState.voiceEnabled && sleepFadeFactor > 0.08) {
+              AudioEngine.playClipById(cue.clipId, {
+                fadeFactor: sleepFadeFactor,
+                onEnded: () => {
+                  if (currentToken !== appState.sessionToken) return;
+                }
+              });
+            }
+          }
+        }
+      }
+
+      function sessionTick(now) {
+        if (!appState.isRunning) return;
+
+        const dt = Math.min(0.25, (now - appState.lastFrameTime) / 1000);
+        appState.lastFrameTime = now;
+
+        if (!appState.isPaused) {
+          appState.elapsedSeconds += dt;
+        }
+
+        const remaining = Math.max(0, appState.totalSeconds - appState.elapsedSeconds);
+        const progress = Math.min(1, appState.elapsedSeconds / appState.totalSeconds);
+
+        els.timerDisplay.textContent = formatTime(remaining);
+        els.progressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * progress);
+
+        // Final 30-second smooth bedtime fadeout (ambient, guide voice, and screen light)
+        let sleepFadeFactor = 1.0;
+        if (appState.sleepFadeout && remaining <= 30) {
+          sleepFadeFactor = Math.max(0, remaining / 30);
+          if (!appState.fadeStarted) {
+            appState.fadeStarted = true;
+          }
+          if (!appState.isPaused) {
+            AudioEngine.setAmbientVolume(appState.ambientVolume, sleepFadeFactor);
+            AudioEngine.setGuideVolume(appState.voiceVolume, sleepFadeFactor);
+          }
+          els.viewSession.style.opacity = String(Math.max(0.12, sleepFadeFactor));
+        }
+
+        if (!appState.isPaused) {
+          processScheduledCues(appState.elapsedSeconds, sleepFadeFactor);
+        }
+
+        // Visual orb rhythm per mode
+        if (appState.mode === 'breathing') {
+          updateBreathingVisual(appState.elapsedSeconds, sleepFadeFactor);
+        } else if (appState.mode === 'bodyscan') {
+          updateGentleWaveVisual(appState.elapsedSeconds, 11, sleepFadeFactor);
+        } else {
+          updateGentleWaveVisual(appState.elapsedSeconds, 16, sleepFadeFactor);
+        }
+
+        if (remaining <= 0) {
+          completeSession();
+          return;
+        }
+
+        appState.rafId = requestAnimationFrame(sessionTick);
+      }
+
+      /**
+       * 4-4-6 Breathing Orb Visualizer:
+       * Gently pulses during intro, then locks into 4s inhale -> 4s hold -> 6s exhale.
+       */
+      function updateBreathingVisual(elapsed, fadeFactor) {
+        if (elapsed < appState.breathStartSec) {
+          const wave = 0.5 - 0.5 * Math.cos((elapsed / 7) * Math.PI);
+          const scale = 0.76 + wave * 0.14;
+          applyOrbTransform(scale, (0.20 + wave * 0.16) * fadeFactor);
+          els.phaseCountdown.textContent = '導入';
+          return;
+        }
+
+        const breathElapsed = elapsed - appState.breathStartSec;
+        const cyclePos = breathElapsed % BREATH_CYCLE_SEC;
+        let phaseIdx = 0;
+        let phaseElapsed = cyclePos;
+
+        if (cyclePos < 4) {
+          phaseIdx = 0;
+          phaseElapsed = cyclePos;
+        } else if (cyclePos < 8) {
+          phaseIdx = 1;
+          phaseElapsed = cyclePos - 4;
+        } else {
+          phaseIdx = 2;
+          phaseElapsed = cyclePos - 8;
+        }
+
+        const phaseDef = BREATH_PHASE_DEFS[phaseIdx];
+        const phaseProgress = Math.min(1, phaseElapsed / phaseDef.duration);
+        const secLeft = Math.max(1, Math.ceil(phaseDef.duration - phaseElapsed));
+
+        const easeInOut = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+        let scale = 0.72;
+        let haloOpacity = 0.24;
+
+        if (phaseIdx === 0) {
+          const e = easeInOut(phaseProgress);
+          scale = 0.72 + e * 0.42;
+          haloOpacity = 0.22 + e * 0.38;
+        } else if (phaseIdx === 1) {
+          scale = 1.14 + Math.sin(phaseProgress * Math.PI) * 0.015;
+          haloOpacity = 0.60;
+        } else {
+          const e = easeInOut(phaseProgress);
+          scale = 1.14 - e * 0.42;
+          haloOpacity = 0.60 - e * 0.38;
+        }
+
+        applyOrbTransform(scale, haloOpacity * fadeFactor);
+        els.phaseCountdown.textContent = `${secLeft}`;
+
+        // Cycle 4+: silent light guidance only (update subtitle quietly when no recent voice cue is active)
+        const cycleNumber = Math.floor(breathElapsed / BREATH_CYCLE_SEC);
+        if (cycleNumber >= 4 && phaseIdx !== appState.lastSilentBreathPhase) {
+          appState.lastSilentBreathPhase = phaseIdx;
+          const recentCue = appState.cues.some((c) => c.fired && Math.abs(elapsed - c.time) < 10);
+          if (!recentCue && !appState.fadeStarted) {
+            setGuideText(CLIP_BY_ID[phaseDef.id].text, phaseDef.sub);
+          }
+        }
+      }
+
+      function updateGentleWaveVisual(elapsed, periodSec, fadeFactor) {
+        const wave = 0.5 - 0.5 * Math.cos((elapsed / periodSec) * 2 * Math.PI);
+        const scale = 0.76 + wave * 0.20;
+        const haloOpacity = (0.20 + wave * 0.22) * fadeFactor;
+        applyOrbTransform(scale, haloOpacity);
+      }
+
+      function applyOrbTransform(scale, haloOpacity) {
+        els.orbCore.style.transform = `scale(${scale.toFixed(4)})`;
+        els.orbHalo.style.transform = `scale(${(scale * 1.12).toFixed(4)})`;
+        els.orbHalo.style.opacity = String(Math.max(0.02, haloOpacity));
+
+        if (appState.isDimmed) {
+          els.dimOrb.style.transform = `scale(${scale.toFixed(4)})`;
+          els.dimOrb.style.opacity = String(Math.max(0.0, haloOpacity * 0.20));
+        }
+      }
+
+      function togglePause() {
+        if (!appState.isRunning) return;
+        appState.isPaused = !appState.isPaused;
+
+        if (appState.isPaused) {
+          els.btnPause.textContent = '再開する';
+          AudioEngine.stopGuide(false);
+          AudioEngine.setPaused(true, appState.ambientVolume);
+          WakeLockManager.release();
+        } else {
+          els.btnPause.textContent = '一時停止';
+          appState.lastFrameTime = performance.now();
+          const remaining = Math.max(0, appState.totalSeconds - appState.elapsedSeconds);
+          const fadeFactor = (appState.sleepFadeout && remaining <= 30) ? remaining / 30 : 1.0;
+          AudioEngine.setPaused(false, appState.ambientVolume, fadeFactor);
+          AudioEngine.setGuideVolume(appState.voiceVolume, fadeFactor);
+          WakeLockManager.request();
+        }
+      }
+
+      function cleanupSessionResources({ keepGuidePlaying = false } = {}) {
+        appState.sessionToken += 1;
+        appState.isRunning = false;
+        appState.isPaused = false;
+        if (appState.rafId) {
+          cancelAnimationFrame(appState.rafId);
+          appState.rafId = null;
+        }
+        if (!keepGuidePlaying) {
+          AudioEngine.stopGuide(false);
+        }
+        AudioEngine.stopAmbient(false);
+        WakeLockManager.release();
+        exitDimMode();
+        els.viewSession.style.opacity = '1';
+      }
+
+      function stopSessionManually() {
+        const practicedMinutes = appState.elapsedSeconds / 60;
+        cleanupSessionResources();
+        if (practicedMinutes >= 1) {
+          saveSessionRecord(practicedMinutes);
+          showToast(`${Math.round(practicedMinutes)}分の瞑想を記録しました`);
+        }
+        switchView('setup');
+      }
+
+      function completeSession() {
+        const wasSleepMode = appState.sleepFadeout;
+        const wasDimmed = appState.isDimmed;
+        const completedMin = appState.durationMin;
+        const completedModeLabel = MODE_LABELS[appState.mode];
+
+        // When sleepMode is OFF, allow 12_end_awake (started at -10s) to finish naturally if still speaking
+        cleanupSessionResources({ keepGuidePlaying: !wasSleepMode });
+        saveSessionRecord(completedMin);
+
+        els.completeSummary.textContent = `${completedModeLabel} ・ ${completedMin}分間`;
+
+        if (wasSleepMode) {
+          els.completeTitle.textContent = 'おやすみなさい';
+          els.completeMessage.innerHTML = '音・声・光が静かに終わりました。<br />このまま穏やかな眠りをお過ごしください。';
+          switchView('complete');
+          if (wasDimmed) {
+            els.dimOverlay.classList.remove('hidden');
+            els.dimOrb.style.opacity = '0';
+            els.dimHint.style.opacity = '0';
+            appState.isDimmed = true;
+          }
+        } else {
+          AudioEngine.playSingingBowl(Math.max(0.32, appState.ambientVolume));
+          els.completeTitle.textContent = 'おつかれさまでした';
+          els.completeMessage.innerHTML = '静かな時間が終わりました。<br />心と体のやわらかな余韻を感じてみてください。';
+          switchView('complete');
+        }
+      }
+
+      /* ---------------------------------------------------------
+       * 11. MODAL OPEN/CLOSE & EVENT BINDINGS
+       * --------------------------------------------------------- */
+      function openAudioManager() {
+        els.clearConfirmRow.classList.add('hidden');
+        els.clearDefaultRow.classList.remove('hidden');
+        refreshAudioStatusUI();
+        els.audioManagerModal.classList.remove('hidden');
+      }
+
+      function closeAudioManager() {
+        stopAnyPreview();
+        els.audioManagerModal.classList.add('hidden');
+      }
+
+      function bindEvents() {
+        els.durationBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.durationMin = Number(btn.dataset.duration);
+            updateDurationUI();
+            savePrefs();
+          });
+        });
+
+        els.modeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.mode = btn.dataset.mode;
+            updateModeUI();
+            savePrefs();
+          });
+        });
+
+        els.toggleVoiceGuide.addEventListener('click', () => {
+          appState.voiceEnabled = !appState.voiceEnabled;
+          if (!appState.voiceEnabled) stopAnyPreview();
+          updateVoiceUI();
+          savePrefs();
+        });
+
+        els.voiceVolumeSlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          appState.voiceVolume = val / 100;
+          els.voiceVolumeValue.textContent = `${val}%`;
+          els.sessionVoiceSlider.value = val;
+          els.sessionVoiceVal.textContent = `${val}%`;
+          AudioEngine.setGuideVolume(appState.voiceVolume, 1.0);
+          savePrefs();
+        });
+
+        els.btnTestIntro.addEventListener('click', () => handleClipPreview('01_intro'));
+        els.btnOpenAudioManager.addEventListener('click', openAudioManager);
+        els.btnCloseAudioManager.addEventListener('click', closeAudioManager);
+        els.audioManagerModal.addEventListener('click', (e) => {
+          if (e.target === els.audioManagerModal) closeAudioManager();
+        });
+
+        // Bulk File Import into IndexedDB
+        els.btnImportFiles.addEventListener('click', () => {
+          els.audioFileInput.value = '';
+          els.audioFileInput.click();
+        });
+
+        els.audioFileInput.addEventListener('change', async (e) => {
+          const files = e.target.files;
+          if (!files || files.length === 0) return;
+
+          const { matchedCount, unmatchedCount } = await ClipStore.importFiles(files);
+          refreshAudioStatusUI();
+
+          if (matchedCount > 0 && unmatchedCount === 0) {
+            showToast(`${matchedCount}個の音声ファイルを保存しました`);
+          } else if (matchedCount > 0 && unmatchedCount > 0) {
+            showToast(`${matchedCount}個保存しました（${unmatchedCount}個はID不一致のためスキップ）`, 3200);
+          } else {
+            showToast('ファイル名が 01_intro 等と一致しませんでした', 3200);
+          }
+        });
+
+        els.btnRescanServer.addEventListener('click', async () => {
+          if (window.location.protocol === 'file:') {
+            showToast('file://直開き時は「WAV / MP3をまとめて読み込む」をご利用ください', 3000);
+            return;
+          }
+          await ClipStore.scanServerAudioFolder();
+          refreshAudioStatusUI();
+          const { serverTotalCount } = ClipStore.getSummaryCounts();
+          showToast(serverTotalCount > 0
+            ? `./audio/ から${serverTotalCount}個の音声を検出しました`
+            : './audio/ フォルダに音声ファイルが見つかりませんでした');
+        });
+
+        els.toggleSpeechFallback.addEventListener('click', () => {
+          appState.speechFallback = !appState.speechFallback;
+          updateVoiceUI();
+          refreshAudioStatusUI();
+          savePrefs();
+        });
+
+        // Inline 2-step Clear All IndexedDB Confirmation
+        els.btnRequestClearAll.addEventListener('click', () => {
+          els.clearDefaultRow.classList.add('hidden');
+          els.clearConfirmRow.classList.remove('hidden');
+        });
+
+        els.btnCancelClearAll.addEventListener('click', () => {
+          els.clearConfirmRow.classList.add('hidden');
+          els.clearDefaultRow.classList.remove('hidden');
+        });
+
+        els.btnConfirmClearAll.addEventListener('click', async () => {
+          stopAnyPreview();
+          await ClipStore.clearAllIndexedDB();
+          els.clearConfirmRow.classList.add('hidden');
+          els.clearDefaultRow.classList.remove('hidden');
+          refreshAudioStatusUI();
+          showToast('保存済みの音声データをすべて削除しました');
+        });
+
+        // Ambient sound controls
+        els.soundBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.soundType = btn.dataset.sound;
+            updateSoundUI();
+            savePrefs();
+          });
+        });
+
+        els.volumeSlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          appState.ambientVolume = val / 100;
+          els.volumeValue.textContent = `${val}%`;
+          savePrefs();
+        });
+
+        els.toggleSleepMode.addEventListener('click', () => {
+          appState.sleepFadeout = !appState.sleepFadeout;
+          updateToggleSwitch(els.toggleSleepMode, appState.sleepFadeout);
+          savePrefs();
+        });
+
+        els.btnStart.addEventListener('click', startSession);
+
+        // Live Session Controls
+        els.btnSessionVoice.addEventListener('click', () => {
+          appState.voiceEnabled = !appState.voiceEnabled;
+          updateVoiceUI();
+          syncSessionVoiceUI();
+          savePrefs();
+          if (!appState.voiceEnabled) {
+            AudioEngine.stopGuide(false);
+          } else {
+            AudioEngine.unlockAudio();
+          }
+        });
+
+        els.sessionVoiceSlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          appState.voiceVolume = val / 100;
+          els.voiceVolumeSlider.value = val;
+          els.voiceVolumeValue.textContent = `${val}%`;
+          els.sessionVoiceVal.textContent = `${val}%`;
+          savePrefs();
+          if (appState.isRunning && !appState.isPaused) {
+            const remaining = Math.max(0, appState.totalSeconds - appState.elapsedSeconds);
+            const fadeFactor = (appState.sleepFadeout && remaining <= 30) ? remaining / 30 : 1.0;
+            AudioEngine.setGuideVolume(appState.voiceVolume, fadeFactor);
+          }
+        });
+
+        els.sessionVolumeSlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          appState.ambientVolume = val / 100;
+          els.volumeSlider.value = val;
+          els.volumeValue.textContent = `${val}%`;
+          els.sessionAmbientVal.textContent = `${val}%`;
+          savePrefs();
+          if (appState.isRunning && !appState.isPaused) {
+            const remaining = Math.max(0, appState.totalSeconds - appState.elapsedSeconds);
+            const fadeFactor = (appState.sleepFadeout && remaining <= 30) ? remaining / 30 : 1.0;
+            AudioEngine.setAmbientVolume(appState.ambientVolume, fadeFactor);
+          }
+        });
+
+        els.btnPause.addEventListener('click', togglePause);
+        els.btnStop.addEventListener('click', stopSessionManually);
+
+        els.btnDimScreen.addEventListener('click', enterDimMode);
+        els.dimOverlay.addEventListener('click', exitDimMode);
+        els.dimOverlay.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+            exitDimMode();
+          }
+        });
+
+        els.btnBackHome.addEventListener('click', () => {
+          AudioEngine.stopGuide(false);
+          switchView('setup');
+        });
+
+        window.addEventListener('pagehide', () => {
+          stopAnyPreview();
+          cleanupSessionResources();
+        });
+        window.addEventListener('beforeunload', () => {
+          stopAnyPreview();
+          cleanupSessionResources();
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * 12. BOOTSTRAP
+       * --------------------------------------------------------- */
+      async function init() {
+        loadPrefs();
+        renderStats();
+        AudioEngine.initSpeechFallbackVoice();
+        updateDurationUI();
+        updateModeUI();
+        updateSoundUI();
+        updateVoiceUI();
+        updateToggleSwitch(els.toggleSleepMode, appState.sleepFadeout);
+        bindEvents();
+
+        // Load IndexedDB saved clips & silently probe ./audio/ folder
+        await ClipStore.loadAllFromIndexedDB();
+        await ClipStore.scanServerAudioFolder();
+        refreshAudioStatusUI();
+      }
+
+      init();
+    })();
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
