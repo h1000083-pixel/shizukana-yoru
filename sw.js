@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shizukana-yoru-v1';
+const CACHE_NAME = 'shizukana-yoru-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,9 +8,9 @@ const ASSETS = [
   './audio/03_breath_hold.mp3',
   './audio/04_breath_exhale.mp3',
   './audio/05_breath_free.mp3',
-  './audio/06_body_feet.mp3',
-  './audio/07_body_torso.mp3',
-  './audio/08_body_shoulders.mp3',
+  './audio/06_body_lower.mp3',
+  './audio/07_body_upper.mp3',
+  './audio/08_body_head.mp3',
   './audio/09_body_face.mp3',
   './audio/10_free_mid.mp3',
   './audio/11_end_sleep.mp3',
